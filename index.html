@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi página web</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+
+        <h1>MI PÁGINA WEB</h1>
+
+        <p>Un espacio para compartir y descubrir</p>
+
+    </header>
+
+
+    <!-- MENU DE NAVEGACION -->
+    <nav class="menu">
+
+        <button class="boton activo"
+                onclick="mostrarPestana('inicio', this)">
+            Inicio
+        </button>
+
+        <button class="boton"
+                onclick="mostrarPestana('informacion', this)">
+            Información
+        </button>
+
+        <button class="boton"
+                onclick="mostrarPestana('galeria', this)">
+            Galería
+        </button>
+
+    </nav>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenedor">
+
+
+        <!-- PESTAÑA 1 -->
+        <section id="inicio" class="pestana activa">
+
+            <h2>Bienvenidos</h2>
+
+            <p>
+                Este es el espacio de presentación de mi página web.
+                Aquí podés escribir una introducción, contar de qué
+                se trata el proyecto y compartir información.
+            </p>
+
+            <img
+                src="imagenes/portada.jpg"
+                alt="Imagen de portada"
+                class="imagen-portada"
+            >
+
+        </section>
+
+
+        <!-- PESTAÑA 2 -->
+        <section id="informacion" class="pestana">
+
+            <h2>Información</h2>
+
+            <p>
+                En esta sección podés desarrollar los contenidos
+                principales de tu página.
+            </p>
+
+            <h3>¿Quiénes somos?</h3>
+
+            <p>
+                Escribí aquí una descripción, presentación o historia.
+            </p>
+
+            <h3>Nuestros objetivos</h3>
+
+            <p>
+                Podés agregar más texto, subtítulos y fotografías.
+            </p>
+
+            <img
+                src="imagenes/imagen1.jpg"
+                alt="Imagen informativa"
+                class="imagen-contenido"
+            >
+
+        </section>
+
+
+        <!-- PESTAÑA 3 -->
+        <section id="galeria" class="pestana">
+
+            <h2>Galería de imágenes</h2>
+
+            <p>
+                Una selección de imágenes del proyecto.
+            </p>
+
+            <div class="galeria">
+
+                <img src="imagenes/portada.jpg"
+                     alt="Fotografía de portada">
+
+                <img src="imagenes/imagen1.jpg"
+                     alt="Fotografía 1">
+
+                <img src="imagenes/imagen2.jpg"
+                     alt="Fotografía 2">
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- PIE DE PAGINA -->
+    <footer>
+
+        <p>© 2026 - Mi página web</p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
