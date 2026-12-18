@@ -96,28 +96,106 @@
 
 
         <!-- PESTAÑA 3 -->
-        <section id="galeria" class="pestana">
+      
+<!-- PESTAÑA 3: MINI JUEGO -->
+<section id="galeria" class="pestana">
 
-            <h2>Galería de imágenes</h2>
+    <h2>Encuentra los animales fantásticos</h2>
 
-            <p>
-                Una selección de imágenes del proyecto.
-            </p>
+    <p>
+        ¡Hay 10 criaturas mágicas escondidas!
+        Utilizá el mouse para borrar la imagen
+        y descubrir los animales ocultos.
+    </p>
 
-            <div class="galeria">
+    <div class="instrucciones-juego">
+        <p>
+            Mantene presionado el botón izquierdo
+            del mouse y desplazalo sobre la imagen.
+        </p>
+    </div>
 
-                <img src="imagenes/portada.jpg"
-                     alt="Fotografía de portada">
+    <!-- AREA DEL JUEGO -->
+    <div id="zonaJuego" class="zona-juego">
 
-                <img src="imagenes/imagen1.jpg"
-                     alt="Fotografía 1">
+        <!-- FONDO -->
+        <img
+            src="imagenes/fondo-juego.jpg"
+            class="fondo-juego"
+            alt="Paisaje mágico"
+        >
 
-                <img src="imagenes/imagen2.jpg"
-                     alt="Fotografía 2">
+        <!-- ANIMALES ESCONDIDOS -->
 
-            </div>
+        <img src="imagenes/animal1.png"
+             class="animal"
+             style="left: 8%; top: 12%; width: 13%;"
+             alt="Animal fantástico 1">
 
-        </section>
+        <img src="imagenes/animal2.png"
+             class="animal"
+             style="left: 34%; top: 8%; width: 14%;"
+             alt="Animal fantástico 2">
+
+        <img src="imagenes/animal3.png"
+             class="animal"
+             style="left: 72%; top: 12%; width: 15%;"
+             alt="Animal fantástico 3">
+
+        <img src="imagenes/animal4.png"
+             class="animal"
+             style="left: 17%; top: 43%; width: 14%;"
+             alt="Animal fantástico 4">
+
+        <img src="imagenes/animal5.png"
+             class="animal"
+             style="left: 43%; top: 38%; width: 14%;"
+             alt="Animal fantástico 5">
+
+        <img src="imagenes/animal6.png"
+             class="animal"
+             style="left: 78%; top: 42%; width: 13%;"
+             alt="Animal fantástico 6">
+
+        <img src="imagenes/animal7.png"
+             class="animal"
+             style="left: 5%; top: 72%; width: 15%;"
+             alt="Animal fantástico 7">
+
+        <img src="imagenes/animal8.png"
+             class="animal"
+             style="left: 32%; top: 72%; width: 15%;"
+             alt="Animal fantástico 8">
+
+        <img src="imagenes/animal9.png"
+             class="animal"
+             style="left: 60%; top: 70%; width: 14%;"
+             alt="Animal fantástico 9">
+
+        <img src="imagenes/animal10.png"
+             class="animal"
+             style="left: 82%; top: 73%; width: 13%;"
+             alt="Animal fantástico 10">
+
+
+        <!-- MASCARA SUPERIOR -->
+        <canvas id="mascaraJuego"></canvas>
+
+    </div>
+
+    <!-- BOTON REINICIAR -->
+    <div class="controles-juego">
+
+        <button
+            class="boton-reiniciar"
+            onclick="reiniciarJuego()">
+            Volver a comenzar
+        </button>
+
+    </div>
+
+</section>
+
 
 
     </main>
