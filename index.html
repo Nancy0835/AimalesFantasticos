@@ -4,212 +4,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Animales Fantásticos</title>
-
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-    <!-- ENCABEZADO -->
-    <header class="encabezado">
+<header class="encabezado">
+    <h1>Animales Fantásticos</h1>
+    <p>Un espacio para fanáticos</p>
+</header>
 
-        <h1>Animales Fantásticos</h1>
+<nav class="menu">
+    <button class="boton activo"
+        onclick="mostrarPestana('inicio', this)">
+        Inicio
+    </button>
 
-        <p>Un espacio para fanáticos</p>
+    <button class="boton"
+        onclick="mostrarPestana('informacion', this)">
+        La trilogía
+    </button>
 
-    </header>
+    <button class="boton"
+        onclick="mostrarPestana('galeria', this)">
+        Mini juego
+    </button>
+</nav>
 
+<main class="contenedor">
 
-    <!-- MENU DE NAVEGACION -->
-    <nav class="menu">
+    <section id="inicio" class="pestana activa">
 
-        <button class="boton activo"
-                onclick="mostrarPestana('inicio', this)">
-            Inicio
-        </button>
+        <h2>Bienvenidos</h2>
 
-        <button class="boton"
-                onclick="mostrarPestana('informacion', this)">
-            La trilogía
-        </button>
-
-        <button class="boton"
-                onclick="mostrarPestana('galeria', this)">
-            mini juego
-        </button>
-
-    </nav>
-
-
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="contenedor">
-
-
-        <!-- PESTAÑA 1 -->
-        <section id="inicio" class="pestana activa">
-
-            <h2>Bienvenidos</h2>
-
-            <p>
-                Comenzó como un libro ficticio sobre criaturas mágicas y se expandió a una trilogía cinematográfica centrada en el magizoólogo Newt Scamander.
-            </p>
-
-            <img
-                src="imagenes/portada.jpg"
-                alt="Imagen de portada"
-                class="imagen-portada"
-            >
-
-        </section>
-
-
-        <!-- PESTAÑA 2 -->
-        <section id="informacion" class="pestana">
-
-            <h3>Animales Fantásticos y dónde encontrarlos</h3>
-
-            <p>
-                Animales fantásticos y dónde encontrarlos es una película británico-estadounidense de 2016, del género épico-fantástico, dirigida por David Yates, escrita por J. K. Rowling (marcando este largometraje su debut como guionista de películas) e interpretada por Eddie Redmayne (protagonista), Katherine Waterston, Ezra Miller, Alison Sudol, Dan Fogler, Colin Farrell y Ron Perlman. Esta película está basada y da inicio a la serie de películas de Animales fantásticos y dónde encontrarlos, un libro escrito por J. K. Rowling y lanzado en 2001, como tal también es la novena película del Mundo Mágico. El largometraje se estrenó el 18 de noviembre de 2016. 
-            </p>
-
-            <h3>Los crímenes de Grindelwald</h3>
-
-            <p>
-                Animales fantásticos: los crímenes de Grindelwald es una película británico-estadounidense producida por Heyday Films y distribuida por Warner Bros., dirigida por David Yates, escrita por J. K. Rowling y protagonizada por Eddie Redmayne,[2] Jude Law, Johnny Depp, Zoë Kravitz, Ezra Miller, Katherine Waterston, Callum Turner, Dan Fogler, Alison Sudol, Claudia Kim y Kevin Guthrie. Se estrenó el 16 de noviembre de 2018.
-            </p>
-
-            <h3>Los secretos de Dumbledore</h3>
-
-            <p>
-               Animales fantásticos: Los Secretos de Dumbledore es una película británica-estadounidense dirigida por David Yates, y escrita por J. K. Rowling y Steve Kloves. La cinta está protagonizada por Eddie Redmayne como Newt Scamander y Jude Law como Albus Dumbledore, junto a Ezra Miller, Dan Fogler, Alison Sudol, William Nadylam, Callum Turner, Jessica Williams, Victoria Yeates, Poppy Corby-Tuech, Fiona Glascott, Katherine Waterston, Maria Fernanda Cândido, Richard Coyle, Oliver Masucci, Aleksandr Kuznetsov y Mads Mikkelsen como Gellert Grindelwald. Ambientada unos años después de los eventos de la anterior película, sigue a Albus Dumbledore encargando a Newt Scamander y sus aliados una misión que los lleva al corazón del ejército del mago tenebroso Gellert Grindelwald.
-            </p>
-
-            <img
-                src="imagenes/imagen1.jpg"
-                alt="Imagen informativa"
-                class="imagen-contenido"
-            >
-
-        </section>
-
-
-        <!-- PESTAÑA 3 -->
-      
-<!-- PESTAÑA 3: MINI JUEGO -->
-<section id="galeria" class="pestana">
-
-    <h2>Encuentra los animales fantásticos</h2>
-
-    <p>
-        ¡Hay 10 criaturas mágicas escondidas!
-        Utilizá el mouse para borrar la imagen
-        y descubrir los animales ocultos.
-    </p>
-
-    <div class="instrucciones-juego">
         <p>
-            Mantene presionado el botón izquierdo
-            del mouse y desplazalo sobre la imagen.
+        Comenzó como un libro ficticio sobre criaturas mágicas
+        y se expandió a una trilogía cinematográfica centrada
+        en el magizoólogo Newt Scamander.
         </p>
-    </div>
 
-    <!-- AREA DEL JUEGO -->
-    <div id="zonaJuego" class="zona-juego">
+        <img src="imagenes/portada.jpg"
+             alt="Imagen de portada"
+             class="imagen-portada">
 
-        <!-- FONDO -->
-        <img
-            src="imagenes/fondo-juego.jpg"
-            class="fondo-juego"
-            alt="Paisaje mágico"
-        >
-
-        <!-- ANIMALES ESCONDIDOS -->
-
-        <img src="imagenes/animal1.png"
-             class="animal"
-             style="left: 8%; top: 12%; width: 13%;"
-             alt="Animal fantástico 1">
-
-        <img src="imagenes/animal2.png"
-             class="animal"
-             style="left: 34%; top: 8%; width: 14%;"
-             alt="Animal fantástico 2">
-
-        <img src="imagenes/animal3.png"
-             class="animal"
-             style="left: 72%; top: 12%; width: 15%;"
-             alt="Animal fantástico 3">
-
-        <img src="imagenes/animal4.png"
-             class="animal"
-             style="left: 17%; top: 43%; width: 14%;"
-             alt="Animal fantástico 4">
-
-        <img src="imagenes/animal5.png"
-             class="animal"
-             style="left: 43%; top: 38%; width: 14%;"
-             alt="Animal fantástico 5">
-
-        <img src="imagenes/animal6.png"
-             class="animal"
-             style="left: 78%; top: 42%; width: 13%;"
-             alt="Animal fantástico 6">
-
-        <img src="imagenes/animal7.png"
-             class="animal"
-             style="left: 5%; top: 72%; width: 15%;"
-             alt="Animal fantástico 7">
-
-        <img src="imagenes/animal8.png"
-             class="animal"
-             style="left: 32%; top: 72%; width: 15%;"
-             alt="Animal fantástico 8">
-
-        <img src="imagenes/animal9.png"
-             class="animal"
-             style="left: 60%; top: 70%; width: 14%;"
-             alt="Animal fantástico 9">
-
-        <img src="imagenes/animal10.png"
-             class="animal"
-             style="left: 82%; top: 73%; width: 13%;"
-             alt="Animal fantástico 10">
+    </section>
 
 
-        <!-- MASCARA SUPERIOR -->
-        <canvas id="mascaraJuego"></canvas>
+    <section id="informacion" class="pestana">
 
-    </div>
+        <h3>Animales Fantásticos y dónde encontrarlos</h3>
 
-    <!-- BOTON REINICIAR -->
-    <div class="controles-juego">
+        <p>
+        Animales fantásticos y dónde encontrarlos es una película
+        británico-estadounidense de 2016, dirigida por David Yates
+        y escrita por J. K. Rowling. Está protagonizada por
+        Eddie Redmayne, Katherine Waterston, Ezra Miller,
+        Alison Sudol y Dan Fogler.
+        </p>
 
-        <button
-            class="boton-reiniciar"
-            onclick="reiniciarJuego()">
-            Volver a comenzar
-        </button>
+        <h3>Los crímenes de Grindelwald</h3>
 
-    </div>
+        <p>
+        Animales fantásticos: los crímenes de Grindelwald
+        es una película británico-estadounidense dirigida
+        por David Yates y escrita por J. K. Rowling.
+        Se estrenó el 16 de noviembre de 2018.
+        </p>
 
-</section>
+        <h3>Los secretos de Dumbledore</h3>
+
+        <p>
+        Animales fantásticos: Los Secretos de Dumbledore
+        es una película dirigida por David Yates y escrita
+        por J. K. Rowling y Steve Kloves. Sigue a Albus
+        Dumbledore y sus aliados en una misión contra
+        Gellert Grindelwald.
+        </p>
+
+        <img src="imagenes/imagen1.jpg"
+             alt="Imagen informativa"
+             class="imagen-contenido">
+
+    </section>
 
 
+    <section id="galeria" class="pestana">
 
-    </main>
+        <h2>Encuentra los animales fantásticos</h2>
 
+        <p>
+        ¡Hay 10 criaturas mágicas escondidas!
+        Deslizá el dedo o el mouse sobre la imagen
+        para descubrirlas.
+        </p>
 
-    <!-- PIE DE PAGINA -->
-    <footer>
+        <div class="instrucciones-juego">
+            <p>
+            Mantené presionado y desplazá el dedo
+            o el mouse para borrar la niebla.
+            </p>
+        </div>
 
-        <p>© 2026 - By Nancy Breit</p>
+        <div id="zonaJuego" class="zona-juego">
 
-    </footer>
+            <img src="imagenes/fondo-juego.jpg"
+                 class="fondo-juego"
+                 alt="Bosque mágico">
 
+            <img src="imagenes/animal1.png"
+                 class="animal animal1"
+                 style="left:8%; top:12%; width:13%;"
+                 alt="Animal fantástico 1">
 
-    <script src="script.js"></script>
+            <img src="imagenes/animal2.png"
+                 class="animal animal2"
+                 style="left:34%; top:8%; width:14%;"
+                 alt="Animal fantástico 2">
+
+            <img src="imagenes/animal3.png"
+                 class="animal animal3"
+                 style="left:72%; top:12%; width:15%;"
+                 alt="Animal fantástico 3">
+
+            <img src="imagenes/animal4.png"
+                 class="animal animal4"
+                 style="left:17%; top:43%; width:14%;"
+                 alt="Animal fantástico 4">
+
+            <img src="imagenes/animal5.png"
+                 class="animal animal5"
+                 style="left:43%; top:38%; width:14%;"
+                 alt="Animal fantástico 5">
+
+            <img src="imagenes/animal6.png"
+                 class="animal animal6"
+                 style="left:78%; top:42%; width:13%;"
+                 alt="Animal fantástico 6">
+
+            <img src="imagenes/animal7.png"
+                 class="animal animal7"
+                 style="left:5%; top:72%; width:15%;"
+                 alt="Animal fantástico 7">
+
+            <img src="imagenes/animal8.png"
+                 class="animal animal8"
+                 style="left:32%; top:72%; width:15%;"
+                 alt="Animal fantástico 8">
+
+            <img src="imagenes/animal9.png"
+                 class="animal animal9"
+                 style="left:60%; top:70%; width:14%;"
+                 alt="Animal fantástico 9">
+
+            <img src="imagenes/animal10.png"
+                 class="animal animal10"
+                 style="left:82%; top:73%; width:13%;"
+                 alt="Animal fantástico 10">
+
+            <canvas id="mascaraJuego"></canvas>
+
+        </div>
+
+        <div class="controles-juego">
+            <button class="boton-reiniciar"
+                    onclick="reiniciarJuego()">
+                Volver a comenzar
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 - By Nancy Breit</p>
+</footer>
+
+<script src="script.js"></script>
 
 </body>
 </html>
