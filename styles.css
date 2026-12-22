@@ -260,10 +260,10 @@ footer {
 
     /* DISTRIBUCION DE LOS 10 ANIMALES */
 
-    .animal1 {
+    .animal8 {
         left: 8% !important;
         top: 4% !important;
-        width: 34% !important;
+        width: 24% !important;
     }
 
     .animal2 {
@@ -278,16 +278,16 @@ footer {
         width: 34% !important;
     }
 
-    .animal4 {
+    .animal7 {
         left: 56% !important;
         top: 23% !important;
         width: 34% !important;
     }
 
-    .animal5 {
+    .animal0 {
         left: 8% !important;
         top: 42% !important;
-        width: 34% !important;
+        width: 24% !important;
     }
 
     .animal6 {
@@ -296,13 +296,13 @@ footer {
         width: 34% !important;
     }
 
-    .animal7 {
+    .animal4 {
         left: 8% !important;
         top: 61% !important;
-        width: 34% !important;
+        width: 24% !important;
     }
 
-    .animal8 {
+    .animal1 {
         left: 56% !important;
         top: 61% !important;
         width: 34% !important;
@@ -314,10 +314,10 @@ footer {
         width: 34% !important;
     }
 
-    .animal10 {
+    .animal15 {
         left: 56% !important;
         top: 80% !important;
-        width: 34% !important;
+        width: 24% !important;
     }
 
     .instrucciones-juego p {
