@@ -74,13 +74,13 @@ function iniciarJuego() {
         nuevaFuente = "imagenes/mascara.png";
     }
 
-    let fondoJuego = document.querySelector(".fondo-juego");
+   let fondoJuego = document.querySelector(".fondo-juego");
 
-    if (movil) {
-        fondoJuego.src = "imagenes/fondo-juego-movil.png";
-    } else {
-        fondoJuego.src = "imagenes/fondo-juego.jpg";
-    }
+if (movil) {
+    fondoJuego.src = "/AimalesFantasticos/imagenes/fondo-juego-movil.png";
+} else {
+    fondoJuego.src = "/AimalesFantasticos/imagenes/fondo-juego.jpg";
+}
 
     if (juegoPreparado && fuenteMascaraActual === nuevaFuente) {
         return;
