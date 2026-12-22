@@ -157,14 +157,29 @@ footer {
 
 /* FONDO */
 
-.fondo-juego {
-    position: absolute;
-    width: 100%;
-    height: 100%;
+/* FONDO DEL JUEGO */
+
+#zonaJuego .fondo-juego {
+    position: absolute !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
     left: 0;
     top: 0;
-    object-fit: cover;
-    z-index: 1;
+    object-fit: cover !important;
+    object-position: center;
+    z-index: 1 !important;
+}
+
+#zonaJuego .animal {
+    position: absolute;
+    z-index: 2 !important;
+    pointer-events: none;
+}
+
+#zonaJuego #mascaraJuego {
+    position: absolute;
+    z-index: 3 !important;
 }
 
 /* ANIMALES */
