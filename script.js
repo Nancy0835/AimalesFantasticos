@@ -1,19 +1,15 @@
 
 /* ==========================================
-   NAVEGACION ENTRE LAS TRES PESTAÑAS
+   NAVEGACION ENTRE PESTAÑAS
 ========================================== */
 
 function mostrarPestana(nombre, boton) {
 
-    let pestanas = document.querySelectorAll(".pestana");
-
-    pestanas.forEach(function(pestana) {
+    document.querySelectorAll(".pestana").forEach(function(pestana) {
         pestana.classList.remove("activa");
     });
 
-    let botones = document.querySelectorAll(".boton");
-
-    botones.forEach(function(elemento) {
+    document.querySelectorAll(".boton").forEach(function(elemento) {
         elemento.classList.remove("activo");
     });
 
@@ -21,7 +17,6 @@ function mostrarPestana(nombre, boton) {
 
     boton.classList.add("activo");
 
-    // Preparar el mini juego al abrir su pestaña
     if (nombre === "galeria") {
         iniciarJuego();
     }
@@ -29,7 +24,7 @@ function mostrarPestana(nombre, boton) {
 
 
 /* ==========================================
-   MINI JUEGO - BORRADO DE LA MASCARA
+   MINI JUEGO
 ========================================== */
 
 let imagenMascara = new Image();
@@ -45,14 +40,21 @@ let dibujando = false;
 let ultimaX = 0;
 let ultimaY = 0;
 
+let fuenteMascaraActual = "";
+
+
+/* DETECTAR CELULAR */
+
+function esPantallaMovil() {
+
+    return window.matchMedia("(max-width: 700px)").matches;
+
+}
+
 
 /* INICIAR JUEGO */
 
 function iniciarJuego() {
-
-    if (juegoPreparado) {
-        return;
-    }
 
     canvasJuego = document.getElementById("mascaraJuego");
 
@@ -62,16 +64,41 @@ function iniciarJuego() {
 
     contextoJuego = canvasJuego.getContext("2d");
 
+    let movil = esPantallaMovil();
+
+    let nuevaFuente;
+
+    if (movil) {
+        nuevaFuente = "imagenes/mascara-movil.png";
+    } else {
+        nuevaFuente = "imagenes/mascara.png";
+    }
+
+    let fondoJuego = document.querySelector(".fondo-juego");
+
+    if (movil) {
+        fondoJuego.src = "imagenes/fondo-juego-movil.png";
+    } else {
+        fondoJuego.src = "imagenes/fondo-juego.jpg";
+    }
+
+    if (juegoPreparado && fuenteMascaraActual === nuevaFuente) {
+        return;
+    }
+
+    fuenteMascaraActual = nuevaFuente;
+
+    juegoPreparado = false;
+
+    dibujando = false;
+
+    imagenMascara = new Image();
+
     imagenMascara.onload = function() {
 
         canvasJuego.width = imagenMascara.naturalWidth;
+
         canvasJuego.height = imagenMascara.naturalHeight;
-
-        let zona = document.getElementById("zonaJuego");
-
-        zona.style.aspectRatio =
-            imagenMascara.naturalWidth + " / " +
-            imagenMascara.naturalHeight;
 
         dibujarMascara();
 
@@ -80,25 +107,57 @@ function iniciarJuego() {
     };
 
     imagenMascara.onerror = function() {
-        alert("No se pudo cargar imagenes/mascara.png. Revisá el nombre del archivo.");
+
+        alert(
+            "No se pudo cargar " +
+            nuevaFuente +
+            ". Revisá el nombre y la ubicación del archivo."
+        );
+
     };
 
-    imagenMascara.src = "imagenes/mascara.png";
+    imagenMascara.src = nuevaFuente;
 
-    // Eventos del mouse y pantalla tactil
 
-    canvasJuego.addEventListener("pointerdown", comenzarBorrado);
+    /* EVENTOS DEL MOUSE Y TACTILES */
 
-    canvasJuego.addEventListener("pointermove", borrarMascara);
+    if (!canvasJuego.dataset.eventosListos) {
 
-    canvasJuego.addEventListener("pointerup", detenerBorrado);
+        canvasJuego.addEventListener(
+            "pointerdown",
+            comenzarBorrado
+        );
 
-    canvasJuego.addEventListener("pointercancel", detenerBorrado);
+        canvasJuego.addEventListener(
+            "pointermove",
+            borrarMascara
+        );
+
+        canvasJuego.addEventListener(
+            "pointerup",
+            detenerBorrado
+        );
+
+        canvasJuego.addEventListener(
+            "pointercancel",
+            detenerBorrado
+        );
+
+        canvasJuego.addEventListener(
+            "lostpointercapture",
+            detenerBorrado
+        );
+
+        canvasJuego.dataset.eventosListos = "true";
+
+    }
 
 }
 
 
-/* DIBUJAR LA MASCARA */
+/* ==========================================
+   DIBUJAR MASCARA
+========================================== */
 
 function dibujarMascara() {
 
@@ -122,7 +181,9 @@ function dibujarMascara() {
 }
 
 
-/* COMENZAR A BORRAR */
+/* ==========================================
+   COMENZAR BORRADO
+========================================== */
 
 function comenzarBorrado(evento) {
 
@@ -139,6 +200,7 @@ function comenzarBorrado(evento) {
     let posicion = obtenerPosicion(evento);
 
     ultimaX = posicion.x;
+
     ultimaY = posicion.y;
 
     contextoJuego.globalCompositeOperation = "destination-out";
@@ -158,7 +220,9 @@ function comenzarBorrado(evento) {
 }
 
 
-/* BORRAR CON EL MOVIMIENTO DEL CURSOR */
+/* ==========================================
+   BORRAR CON EL MOVIMIENTO
+========================================== */
 
 function borrarMascara(evento) {
 
@@ -174,9 +238,15 @@ function borrarMascara(evento) {
 
     contextoJuego.beginPath();
 
-    contextoJuego.moveTo(ultimaX, ultimaY);
+    contextoJuego.moveTo(
+        ultimaX,
+        ultimaY
+    );
 
-    contextoJuego.lineTo(posicion.x, posicion.y);
+    contextoJuego.lineTo(
+        posicion.x,
+        posicion.y
+    );
 
     contextoJuego.lineWidth = canvasJuego.width * 0.05;
 
@@ -187,12 +257,15 @@ function borrarMascara(evento) {
     contextoJuego.stroke();
 
     ultimaX = posicion.x;
+
     ultimaY = posicion.y;
 
 }
 
 
-/* OBTENER POSICION DEL CURSOR */
+/* ==========================================
+   OBTENER POSICION DEL DEDO O MOUSE
+========================================== */
 
 function obtenerPosicion(evento) {
 
@@ -203,14 +276,19 @@ function obtenerPosicion(evento) {
     let escalaY = canvasJuego.height / rectangulo.height;
 
     return {
+
         x: (evento.clientX - rectangulo.left) * escalaX,
+
         y: (evento.clientY - rectangulo.top) * escalaY
+
     };
 
 }
 
 
-/* DETENER EL BORRADO */
+/* ==========================================
+   DETENER BORRADO
+========================================== */
 
 function detenerBorrado() {
 
@@ -219,7 +297,9 @@ function detenerBorrado() {
 }
 
 
-/* REINICIAR EL JUEGO */
+/* ==========================================
+   REINICIAR JUEGO
+========================================== */
 
 function reiniciarJuego() {
 
@@ -232,3 +312,30 @@ function reiniciarJuego() {
     dibujarMascara();
 
 }
+
+
+/* ==========================================
+   DETECTAR CAMBIO DE ORIENTACION
+========================================== */
+
+window.addEventListener("resize", function() {
+
+    if (!document.getElementById("galeria").classList.contains("activa")) {
+        return;
+    }
+
+    let fuenteNecesaria;
+
+    if (esPantallaMovil()) {
+        fuenteNecesaria = "imagenes/mascara-movil.png";
+    } else {
+        fuenteNecesaria = "imagenes/mascara.png";
+    }
+
+    if (fuenteNecesaria !== fuenteMascaraActual) {
+
+        iniciarJuego();
+
+    }
+
+});
