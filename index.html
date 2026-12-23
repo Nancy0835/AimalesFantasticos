@@ -178,7 +178,46 @@ Ruleta Mágica
         </div>
 
     </section>
+<!-- =================================
+     RULETA MAGICA
+================================= -->
 
+<section id="ruleta" class="pestana">
+
+    <h2>La Ruleta Mágica</h2>
+
+    <p>
+        Girá la rueda y descubrí qué criatura fantástica
+        lograste atrapar.
+    </p>
+
+    <div class="zona-ruleta">
+
+        <div class="indicador-ruleta"></div>
+
+        <img
+            id="ruletaImagen"
+            src="imagenes/ruleta-magica.webp"
+            alt="Ruleta de criaturas mágicas"
+        >
+
+    </div>
+
+    <div id="resultadoRuleta">
+        ¿Qué criatura te tocará?
+    </div>
+
+    <p id="contadorRuleta">
+        Criaturas atrapadas: 0 de 20
+    </p>
+
+    <button
+        class="boton-reiniciar"
+        onclick="reiniciarRuleta()">
+        Reiniciar colección
+    </button>
+
+</section>
 </main>
 
 <footer>
