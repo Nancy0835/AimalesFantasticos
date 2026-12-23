@@ -338,8 +338,12 @@ footer {
     width: min(90vw, 480px);
     aspect-ratio: 1 / 1;
     margin: 30px auto;
+
     touch-action: none;
     user-select: none;
+    -webkit-user-select: none;
+
+    cursor: grab;
 }
 
 #ruletaImagen {
