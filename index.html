@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,6 +17,7 @@
 </header>
 
 <nav class="menu">
+
     <button class="boton activo"
         onclick="mostrarPestana('inicio', this)">
         Inicio
@@ -30,22 +32,28 @@
         onclick="mostrarPestana('galeria', this)">
         Mini juego
     </button>
+
     <button class="boton"
-onclick="mostrarPestana('ruleta', this)">
-Ruleta Mágica
-</button>
+        onclick="mostrarPestana('ruleta', this)">
+        Ruleta Mágica
+    </button>
+
 </nav>
 
 <main class="contenedor">
+
+    <!-- =================================
+         PESTAÑA 1: INICIO
+    ================================== -->
 
     <section id="inicio" class="pestana activa">
 
         <h2>Bienvenidos</h2>
 
         <p>
-        Comenzó como un libro ficticio sobre criaturas mágicas
-        y se expandió a una trilogía cinematográfica centrada
-        en el magizoólogo Newt Scamander.
+            Comenzó como un libro ficticio sobre criaturas mágicas
+            y se expandió a una trilogía cinematográfica centrada
+            en el magizoólogo Newt Scamander.
         </p>
 
         <img src="imagenes/portada.jpg"
@@ -55,139 +63,136 @@ Ruleta Mágica
     </section>
 
 
-  
-<section id="informacion" class="pestana">
+    <!-- =================================
+         PESTAÑA 2: LA TRILOGÍA
+    ================================== -->
 
-    <h3>Animales Fantásticos y dónde encontrarlos</h3>
+    <section id="informacion" class="pestana">
 
-    <p>
-    Animales fantásticos y dónde encontrarlos es una película
-    británico-estadounidense de 2016, dirigida por David Yates
-    y escrita por J. K. Rowling. Está protagonizada por
-    Eddie Redmayne, Katherine Waterston, Ezra Miller,
-    Alison Sudol y Dan Fogler.
-    </p>
+        <!-- PELÍCULA 1 -->
 
-    <h4>Galería de la primera película</h4>
+        <div class="seccion-pelicula">
 
-    <div class="carrusel-pelicula">
-        <img src="imagenes/trilogia/pelicula1-01.jpg" alt="Primera película 1">
-        <img src="imagenes/trilogia/pelicula1-02.jpg" alt="Primera película 2">
-        <img src="imagenes/trilogia/pelicula1-03.jpg" alt="Primera película 3">
-        <img src="imagenes/trilogia/pelicula1-04.jpg" alt="Primera película 4">
-        <img src="imagenes/trilogia/pelicula1-05.jpg" alt="Primera película 5">
-        <img src="imagenes/trilogia/pelicula1-06.jpg" alt="Primera película 6">
-        <img src="imagenes/trilogia/pelicula1-07.jpg" alt="Primera película 7">
-        <img src="imagenes/trilogia/pelicula1-08.jpg" alt="Primera película 8">
-        <img src="imagenes/trilogia/pelicula1-09.jpg" alt="Primera película 9">
-        <img src="imagenes/trilogia/pelicula1-10.jpg" alt="Primera película 10">
-    </div>
+            <h2>Animales Fantásticos y dónde encontrarlos</h2>
 
+            <p>
+                Animales fantásticos y dónde encontrarlos es una película
+                británico-estadounidense de 2016, dirigida por David Yates
+                y escrita por J. K. Rowling. Está protagonizada por
+                Eddie Redmayne, Katherine Waterston, Ezra Miller,
+                Alison Sudol y Dan Fogler.
+            </p>
 
-    <h3>Los crímenes de Grindelwald</h3>
+            <h4>Galería de la primera película</h4>
 
-    <p>
-    Animales fantásticos: los crímenes de Grindelwald
-    es una película británico-estadounidense dirigida
-    por David Yates y escrita por J. K. Rowling.
-    Se estrenó el 16 de noviembre de 2018.
-    </p>
+            <div class="carrusel-pelicula">
 
-    <h4>Galería de la segunda película</h4>
+                <img src="imagenes/trilogia/pelicula1-01.jpg" alt="Primera película 1">
+                <img src="imagenes/trilogia/pelicula1-02.jpg" alt="Primera película 2">
+                <img src="imagenes/trilogia/pelicula1-03.jpg" alt="Primera película 3">
+                <img src="imagenes/trilogia/pelicula1-04.jpg" alt="Primera película 4">
+                <img src="imagenes/trilogia/pelicula1-05.jpg" alt="Primera película 5">
+                <img src="imagenes/trilogia/pelicula1-06.jpg" alt="Primera película 6">
+                <img src="imagenes/trilogia/pelicula1-07.jpg" alt="Primera película 7">
+                <img src="imagenes/trilogia/pelicula1-08.jpg" alt="Primera película 8">
+                <img src="imagenes/trilogia/pelicula1-09.jpg" alt="Primera película 9">
+                <img src="imagenes/trilogia/pelicula1-10.jpg" alt="Primera película 10">
 
-    <div class="carrusel-pelicula">
-        <img src="imagenes/trilogia/pelicula2-01.jpg" alt="Segunda película 1">
-        <img src="imagenes/trilogia/pelicula2-02.jpg" alt="Segunda película 2">
-        <img src="imagenes/trilogia/pelicula2-03.jpg" alt="Segunda película 3">
-        <img src="imagenes/trilogia/pelicula2-04.jpg" alt="Segunda película 4">
-        <img src="imagenes/trilogia/pelicula2-05.jpg" alt="Segunda película 5">
-        <img src="imagenes/trilogia/pelicula2-06.jpg" alt="Segunda película 6">
-        <img src="imagenes/trilogia/pelicula2-07.jpg" alt="Segunda película 7">
-        <img src="imagenes/trilogia/pelicula2-08.jpg" alt="Segunda película 8">
-        <img src="imagenes/trilogia/pelicula2-09.jpg" alt="Segunda película 9">
-        <img src="imagenes/trilogia/pelicula2-10.jpg" alt="Segunda película 10">
-    </div>
+            </div>
+
+        </div>
 
 
-    <h3>Los secretos de Dumbledore</h3>
+        <!-- PELÍCULA 2 -->
 
-    <p>
-    Animales fantásticos: Los Secretos de Dumbledore
-    es una película dirigida por David Yates y escrita
-    por J. K. Rowling y Steve Kloves. Sigue a Albus
-    Dumbledore y sus aliados en una misión contra
-    Gellert Grindelwald.
-    </p>
+        <div class="seccion-pelicula">
 
-    <h4>Galería de la tercera película</h4>
+            <h2>Animales Fantásticos: Los crímenes de Grindelwald</h2>
 
-    <div class="carrusel-pelicula">
-        <img src="imagenes/trilogia/pelicula3-01.jpg" alt="Tercera película 1">
-        <img src="imagenes/trilogia/pelicula3-02.jpg" alt="Tercera película 2">
-        <img src="imagenes/trilogia/pelicula3-03.jpg" alt="Tercera película 3">
-        <img src="imagenes/trilogia/pelicula3-04.jpg" alt="Tercera película 4">
-        <img src="imagenes/trilogia/pelicula3-05.jpg" alt="Tercera película 5">
-        <img src="imagenes/trilogia/pelicula3-06.jpg" alt="Tercera película 6">
-        <img src="imagenes/trilogia/pelicula3-07.jpg" alt="Tercera película 7">
-        <img src="imagenes/trilogia/pelicula3-08.jpg" alt="Tercera película 8">
-        <img src="imagenes/trilogia/pelicula3-09.jpg" alt="Tercera película 9">
-        <img src="imagenes/trilogia/pelicula3-10.jpg" alt="Tercera película 10">
-    </div>
+            <p>
+                Animales fantásticos: Los crímenes de Grindelwald
+                es una película británico-estadounidense dirigida
+                por David Yates y escrita por J. K. Rowling.
+                Se estrenó el 16 de noviembre de 2018.
+            </p>
 
-</section>
+            <h4>Galería de la segunda película</h4>
+
+            <div class="carrusel-pelicula">
+
+                <img src="imagenes/trilogia/pelicula2-01.jpg" alt="Segunda película 1">
+                <img src="imagenes/trilogia/pelicula2-02.jpg" alt="Segunda película 2">
+                <img src="imagenes/trilogia/pelicula2-03.jpg" alt="Segunda película 3">
+                <img src="imagenes/trilogia/pelicula2-04.jpg" alt="Segunda película 4">
+                <img src="imagenes/trilogia/pelicula2-05.jpg" alt="Segunda película 5">
+                <img src="imagenes/trilogia/pelicula2-06.jpg" alt="Segunda película 6">
+                <img src="imagenes/trilogia/pelicula2-07.jpg" alt="Segunda película 7">
+                <img src="imagenes/trilogia/pelicula2-08.jpg" alt="Segunda película 8">
+                <img src="imagenes/trilogia/pelicula2-09.jpg" alt="Segunda película 9">
+                <img src="imagenes/trilogia/pelicula2-10.jpg" alt="Segunda película 10">
+
+            </div>
+
+        </div>
 
 
-        <h3>Animales Fantásticos y dónde encontrarlos</h3>
+        <!-- PELÍCULA 3 -->
 
-        <p>
-        Animales fantásticos y dónde encontrarlos es una película
-        británico-estadounidense de 2016, dirigida por David Yates
-        y escrita por J. K. Rowling. Está protagonizada por
-        Eddie Redmayne, Katherine Waterston, Ezra Miller,
-        Alison Sudol y Dan Fogler.
-        </p>
+        <div class="seccion-pelicula">
 
-        <h3>Los crímenes de Grindelwald</h3>
+            <h2>Animales Fantásticos: Los secretos de Dumbledore</h2>
 
-        <p>
-        Animales fantásticos: los crímenes de Grindelwald
-        es una película británico-estadounidense dirigida
-        por David Yates y escrita por J. K. Rowling.
-        Se estrenó el 16 de noviembre de 2018.
-        </p>
+            <p>
+                Animales fantásticos: Los secretos de Dumbledore
+                es una película dirigida por David Yates y escrita
+                por J. K. Rowling y Steve Kloves. Sigue a Albus
+                Dumbledore y sus aliados en una misión contra
+                Gellert Grindelwald.
+            </p>
 
-        <h3>Los secretos de Dumbledore</h3>
+            <h4>Galería de la tercera película</h4>
 
-        <p>
-        Animales fantásticos: Los Secretos de Dumbledore
-        es una película dirigida por David Yates y escrita
-        por J. K. Rowling y Steve Kloves. Sigue a Albus
-        Dumbledore y sus aliados en una misión contra
-        Gellert Grindelwald.
-        </p>
+            <div class="carrusel-pelicula">
 
-        <img src="imagenes/imagen1.jpg"
-             alt="Imagen informativa"
-             class="imagen-contenido">
+                <img src="imagenes/trilogia/pelicula3-01.jpg" alt="Tercera película 1">
+                <img src="imagenes/trilogia/pelicula3-02.jpg" alt="Tercera película 2">
+                <img src="imagenes/trilogia/pelicula3-03.jpg" alt="Tercera película 3">
+                <img src="imagenes/trilogia/pelicula3-04.jpg" alt="Tercera película 4">
+                <img src="imagenes/trilogia/pelicula3-05.jpg" alt="Tercera película 5">
+                <img src="imagenes/trilogia/pelicula3-06.jpg" alt="Tercera película 6">
+                <img src="imagenes/trilogia/pelicula3-07.jpg" alt="Tercera película 7">
+                <img src="imagenes/trilogia/pelicula3-08.jpg" alt="Tercera película 8">
+                <img src="imagenes/trilogia/pelicula3-09.jpg" alt="Tercera película 9">
+                <img src="imagenes/trilogia/pelicula3-10.jpg" alt="Tercera película 10">
+
+            </div>
+
+        </div>
 
     </section>
 
+
+    <!-- =================================
+         PESTAÑA 3: MINI JUEGO
+    ================================== -->
 
     <section id="galeria" class="pestana">
 
         <h2>Encuentra los animales fantásticos</h2>
 
         <p>
-        ¡Hay 10 criaturas mágicas escondidas!
-        Deslizá el dedo o el mouse sobre la imagen
-        para descubrirlas.
+            ¡Hay 10 criaturas mágicas escondidas!
+            Deslizá el dedo o el mouse sobre la imagen
+            para descubrirlas.
         </p>
 
         <div class="instrucciones-juego">
+
             <p>
-            Mantené presionado y desplazá el dedo
-            o el mouse para borrar la niebla.
+                Mantené presionado y desplazá el dedo
+                o el mouse para borrar la niebla.
             </p>
+
         </div>
 
         <div id="zonaJuego" class="zona-juego">
@@ -251,58 +256,69 @@ Ruleta Mágica
         </div>
 
         <div class="controles-juego">
+
             <button class="boton-reiniciar"
                     onclick="reiniciarJuego()">
                 Volver a comenzar
             </button>
+
         </div>
 
     </section>
-<!-- =================================
-     RULETA MAGICA
-================================= -->
 
-<section id="ruleta" class="pestana">
 
-    <h2>La Ruleta Mágica</h2>
+    <!-- =================================
+         PESTAÑA 4: RULETA MÁGICA
+    ================================== -->
 
-    <p>
-        Girá la rueda y descubrí qué criatura fantástica
-        lograste atrapar.
-    </p>
+    <section id="ruleta" class="pestana">
 
-    <div class="zona-ruleta">
+        <h2>La Ruleta Mágica</h2>
 
-        <div class="indicador-ruleta"></div>
+        <p>
+            Girá la rueda y descubrí qué criatura fantástica
+            lograste atrapar.
+        </p>
 
-        <img
-            id="ruletaImagen"
-            src="imagenes/ruleta-magica.png"
-            alt="Ruleta de criaturas mágicas"
-        >
+        <div class="zona-ruleta">
 
-    </div>
+            <div class="indicador-ruleta"></div>
 
-    <div id="resultadoRuleta">
-        ¿Qué criatura te tocará?
-    </div>
+            <img
+                id="ruletaImagen"
+                src="imagenes/ruleta-magica.png"
+                alt="Ruleta de criaturas mágicas"
+            >
 
-    <p id="contadorRuleta">
-        Criaturas atrapadas: 0 de 20
-    </p>
+        </div>
 
-    <button
-        class="boton-reiniciar"
-        onclick="reiniciarRuleta()">
-        Reiniciar colección
-    </button>
+        <div id="resultadoRuleta">
+            ¿Qué criatura te tocará?
+        </div>
 
-</section>
+        <p id="contadorRuleta">
+            Criaturas atrapadas: 0 de 20
+        </p>
+
+        <button
+            class="boton-reiniciar"
+            onclick="reiniciarRuleta()">
+            Reiniciar colección
+        </button>
+
+    </section>
+
 </main>
+
+
+<!-- =================================
+     PIE DE PÁGINA
+================================= -->
 
 <footer>
     <p>© 2026 - By Nancy Breit</p>
 </footer>
+
 
 <script src="script.js"></script>
 
