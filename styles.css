@@ -414,84 +414,30 @@ footer {
    CARRUSELES DE LA TRILOGIA
 ===================================== */
 
+
+/* =================================
+   CARRUSELES DE LA TRILOGÍA
+================================= */
+
 .carrusel-pelicula {
-
     display: flex;
-
     gap: 15px;
-
     overflow-x: auto;
-
     overflow-y: hidden;
-
-    padding: 15px 5px 25px;
-
-    scroll-snap-type: x mandatory;
-
+    padding: 15px 5px 20px;
     scroll-behavior: smooth;
-
-    -webkit-overflow-scrolling: touch;
-
-    scrollbar-width: thin;
-
+    align-items: center;
 }
 
 .carrusel-pelicula img {
-
-    flex: 0 0 240px;
-
-    width: 240px;
-
-    height: 155px;
-
-    object-fit: cover;
-
-    border-radius: 12px;
-
-    scroll-snap-align: center;
-
-    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
-
-    transition: transform 0.3s ease;
-
+    height: 380px;
+    width: auto;
+    max-width: 260px;
+    flex: 0 0 auto;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 10px;
 }
 
-.carrusel-pelicula img:hover {
-
-    transform: scale(1.04);
-
-}
-
-#informacion h4 {
-
-    margin-top: 20px;
-
-    margin-bottom: 5px;
-
-    color: #b58a37;
-
-}
-
-@media (max-width: 700px) {
-
-    .carrusel-pelicula {
-
-        gap: 10px;
-
-        padding: 12px 5px 20px;
-
-    }
-
-    .carrusel-pelicula img {
-
-        flex: 0 0 78vw;
-
-        width: 78vw;
-
-        height: 52vw;
-
-        border-radius: 10px;
-
-    }
 
 }
