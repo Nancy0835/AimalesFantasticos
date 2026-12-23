@@ -438,3 +438,10 @@ footer {
     object-position: center;
     border-radius: 10px;
 }
+
+@media (max-width: 600px) {
+    .carrusel-pelicula img {
+        height: 300px;
+        max-width: 210px;
+    }
+}
