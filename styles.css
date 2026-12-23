@@ -359,7 +359,11 @@ footer {
 #ruletaImagen:active {
     cursor: grabbing;
 }
-
+#ruletaImagen {
+    touch-action: none;
+    -webkit-user-drag: none;
+    user-select: none;
+}
 .indicador-ruleta {
     position: absolute;
     z-index: 5;
