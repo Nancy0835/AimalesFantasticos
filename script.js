@@ -339,3 +339,205 @@ window.addEventListener("resize", function() {
     }
 
 });
+
+/* =====================================
+   RULETA MAGICA - FUNCIONAMIENTO
+===================================== */
+
+let animalesRuleta = [
+    "Lechuza blanca",
+    "Escarbato",
+    "Fénix",
+    "Serpiente azul",
+    "Bowtruckle",
+    "Criatura blanca",
+    "Ave oscura",
+    "Bestia cornuda",
+    "Felino fantástico",
+    "Cuervo",
+    "Unicornio",
+    "Erizo",
+    "Serpiente púrpura",
+    "Ave zancuda",
+    "León",
+    "Pulpo fantástico",
+    "Gato dorado",
+    "Perro negro",
+    "Lepórido fantástico",
+    "Insecto alado"
+];
+
+let animalesAtrapados = [];
+
+let rotacionRuleta = 0;
+
+let girandoRuleta = false;
+
+
+/* PREPARAR RULETA */
+
+function prepararRuleta() {
+
+    let imagen = document.getElementById("ruletaImagen");
+
+    if (!imagen || imagen.dataset.eventosListos) {
+        return;
+    }
+
+    imagen.addEventListener("pointerdown", function(evento) {
+
+        if (girandoRuleta) {
+            return;
+        }
+
+        imagen.dataset.inicioX = evento.clientX;
+        imagen.dataset.inicioY = evento.clientY;
+
+    });
+
+    imagen.addEventListener("pointerup", function(evento) {
+
+        if (girandoRuleta) {
+            return;
+        }
+
+        let inicioX = Number(imagen.dataset.inicioX);
+        let inicioY = Number(imagen.dataset.inicioY);
+
+        let movimientoX = evento.clientX - inicioX;
+        let movimientoY = evento.clientY - inicioY;
+
+        if (
+            Math.abs(movimientoX) < 10 &&
+            Math.abs(movimientoY) < 10
+        ) {
+            return;
+        }
+
+        girarRuleta(movimientoX);
+
+    });
+
+    imagen.dataset.eventosListos = "true";
+
+}
+
+
+/* GIRAR RULETA */
+
+function girarRuleta(movimientoX) {
+
+    if (girandoRuleta) {
+        return;
+    }
+
+    let disponibles = [];
+
+    for (let i = 0; i < animalesRuleta.length; i++) {
+
+        if (!animalesAtrapados.includes(i)) {
+            disponibles.push(i);
+        }
+
+    }
+
+    if (disponibles.length === 0) {
+
+        document.getElementById("resultadoRuleta").textContent =
+            "¡Has atrapado las 20 criaturas mágicas!";
+
+        return;
+
+    }
+
+    let elegido = disponibles[
+        Math.floor(Math.random() * disponibles.length)
+    ];
+
+    let anguloSector = 360 / animalesRuleta.length;
+
+    let anguloObjetivo =
+        (360 - elegido * anguloSector) % 360;
+
+    let rotacionActual = rotacionRuleta % 360;
+
+    let distancia;
+
+    if (movimientoX < 0) {
+
+        distancia = -(
+            (rotacionActual - anguloObjetivo + 360) % 360
+        );
+
+        distancia -= 1800;
+
+    } else {
+
+        distancia =
+            (anguloObjetivo - rotacionActual + 360) % 360;
+
+        distancia += 1800;
+
+    }
+
+    rotacionRuleta += distancia;
+
+    girandoRuleta = true;
+
+    let imagen = document.getElementById("ruletaImagen");
+
+    imagen.style.transition =
+        "transform 5s cubic-bezier(.12,.75,.15,1)";
+
+    imagen.style.transform =
+        "rotate(" + rotacionRuleta + "deg)";
+
+    setTimeout(function() {
+
+        animalesAtrapados.push(elegido);
+
+        document.getElementById("resultadoRuleta").textContent =
+            "¡Has atrapado a " + animalesRuleta[elegido] + "!";
+
+        document.getElementById("contadorRuleta").textContent =
+            "Criaturas atrapadas: " +
+            animalesAtrapados.length +
+            " de 20";
+
+        girandoRuleta = false;
+
+    }, 5100);
+
+}
+
+
+/* REINICIAR COLECCION */
+
+function reiniciarRuleta() {
+
+    if (girandoRuleta) {
+        return;
+    }
+
+    animalesAtrapados = [];
+
+    rotacionRuleta = 0;
+
+    let imagen = document.getElementById("ruletaImagen");
+
+    imagen.style.transition = "transform 0.8s ease";
+
+    imagen.style.transform = "rotate(0deg)";
+
+    document.getElementById("resultadoRuleta").textContent =
+        "¡Comienza una nueva aventura!";
+
+    document.getElementById("contadorRuleta").textContent =
+        "Criaturas atrapadas: 0 de 20";
+
+}
+
+
+/* INICIAR EVENTOS */
+
+prepararRuleta();
