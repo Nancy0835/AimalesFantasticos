@@ -374,43 +374,59 @@ let rotacionRuleta = 0;
 let girandoRuleta = false;
 
 
-/* PREPARAR RULETA */
+
+/* =====================================
+   PREPARAR RULETA PARA CELULARES Y PC
+===================================== */
 
 function prepararRuleta() {
 
-    let imagen = document.getElementById("ruletaImagen");
+    let zona = document.querySelector(".zona-ruleta");
 
-    if (!imagen || imagen.dataset.eventosListos) {
+    if (!zona || zona.dataset.eventosListos) {
         return;
     }
 
-    imagen.addEventListener("pointerdown", function(evento) {
+    let inicioX = 0;
+    let inicioY = 0;
+    let gestoActivo = false;
 
-        if (girandoRuleta) {
+    zona.addEventListener("pointerdown", function(evento) {
+
+        if (girandoRuleta || !evento.isPrimary) {
             return;
         }
 
-        imagen.dataset.inicioX = evento.clientX;
-        imagen.dataset.inicioY = evento.clientY;
+        evento.preventDefault();
+
+        inicioX = evento.clientX;
+        inicioY = evento.clientY;
+
+        gestoActivo = true;
+
+        zona.setPointerCapture(evento.pointerId);
 
     });
 
-    imagen.addEventListener("pointerup", function(evento) {
+    zona.addEventListener("pointerup", function(evento) {
 
-        if (girandoRuleta) {
+        if (!gestoActivo || girandoRuleta) {
             return;
         }
 
-        let inicioX = Number(imagen.dataset.inicioX);
-        let inicioY = Number(imagen.dataset.inicioY);
+        evento.preventDefault();
 
         let movimientoX = evento.clientX - inicioX;
         let movimientoY = evento.clientY - inicioY;
 
-        if (
-            Math.abs(movimientoX) < 10 &&
-            Math.abs(movimientoY) < 10
-        ) {
+        gestoActivo = false;
+
+        let distancia = Math.sqrt(
+            movimientoX * movimientoX +
+            movimientoY * movimientoY
+        );
+
+        if (distancia < 20) {
             return;
         }
 
@@ -418,7 +434,19 @@ function prepararRuleta() {
 
     });
 
-    imagen.dataset.eventosListos = "true";
+    zona.addEventListener("pointercancel", function() {
+
+        gestoActivo = false;
+
+    });
+
+    zona.addEventListener("lostpointercapture", function() {
+
+        gestoActivo = false;
+
+    });
+
+    zona.dataset.eventosListos = "true";
 
 }
 
