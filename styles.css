@@ -485,3 +485,90 @@ footer {
     }
 
 }
+
+/* PORTADAS DE LAS SECCIONES */
+
+.portada-seccion {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 35px 50px;
+    margin: 0 auto 25px;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #101b35,
+            #203c60,
+            #101b35
+        );
+
+    border: 2px solid #b99a50;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.35);
+}
+
+.portada-seccion h2 {
+    color: #e6c77b;
+    font-size: 30px;
+    letter-spacing: 4px;
+    margin: 5px 0 10px;
+}
+
+.portada-seccion p {
+    color: #f0e5c8;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* BOTON VOLVER AL INICIO */
+
+.volver-inicio {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid #d6b65e;
+    border-radius: 50%;
+
+    background: #172c49;
+    color: #f3d58b;
+
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.volver-inicio:hover {
+    background: #b99a50;
+    color: #101b35;
+}
+
+/* ADAPTACION CELULAR */
+
+@media (max-width: 600px) {
+
+    .portada-seccion {
+        padding: 32px 15px;
+        margin-bottom: 18px;
+    }
+
+    .portada-seccion h2 {
+        font-size: 21px;
+        letter-spacing: 2px;
+    }
+
+    .portada-seccion p {
+        font-size: 12px;
+    }
+
+    .volver-inicio {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+    }
+
+}
