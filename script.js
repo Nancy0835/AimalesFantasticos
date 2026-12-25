@@ -421,7 +421,7 @@ function prepararRuleta() {
             movimientoY * movimientoY
         );
 
-        if (distancia < 20) {
+        if (distancia < 10) {
             return;
         }
 
@@ -467,7 +467,7 @@ function girarRuleta(movimientoX) {
     if (disponibles.length === 0) {
 
         document.getElementById("resultadoRuleta").textContent =
-            "¡Has atrapado las 20 criaturas mágicas!";
+            "¡Has atrapado las 10 criaturas mágicas!";
 
         return;
 
@@ -525,7 +525,7 @@ function girarRuleta(movimientoX) {
         document.getElementById("contadorRuleta").textContent =
             "Criaturas atrapadas: " +
             animalesAtrapados.length +
-            " de 20";
+            " de 10";
 
         girandoRuleta = false;
 
@@ -556,7 +556,7 @@ function reiniciarRuleta() {
         "¡Comienza una nueva aventura!";
 
     document.getElementById("contadorRuleta").textContent =
-        "Criaturas atrapadas: 0 de 20";
+        "Criaturas atrapadas: 0 de 10";
 
 }
 
