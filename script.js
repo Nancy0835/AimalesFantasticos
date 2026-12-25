@@ -348,7 +348,7 @@ let animalesRuleta = [
     "Lechuza blanca",
     "Escarbato",
     "Fénix",
-    "Serpiente azul",
+    "Demiguise",
     "Bowtruckle",
     "Lechuza negra",
     "toro",
@@ -359,12 +359,7 @@ let animalesRuleta = [
     "Erizo",
     "Serpiente de dos cabezas",
     "Ave zancuda",
-    "León",
-    "Pulpo fantástico",
-    "Gato dorado",
-    "Perro negro",
-    "Lepórido fantástico",
-    "Mariposa Luciérnaga"
+    "León" 
 ];
 
 let animalesAtrapados = [];
