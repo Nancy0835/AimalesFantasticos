@@ -593,7 +593,7 @@ footer {
 /* VIDEO DE NEWT - DEBAJO DE LA RULETA */
 .newt-maleta {
     width: 100%;
-    max-width: 500px;
+    max-width: 1000px;
     margin: 25px auto;
     overflow: hidden;
     border-radius: 15px;
@@ -618,7 +618,7 @@ footer {
 
     .newt-maleta {
         width: 100%;
-        max-width: 500px;
+        max-width: 1000px;
         margin: 20px auto;
     }
 }
