@@ -472,12 +472,16 @@ function girarRuleta(movimientoX) {
         Math.floor(Math.random() * disponibles.length)
     ];
 
+    // Ángulo de cada sector
     let anguloSector = 360 / animalesRuleta.length;
 
+    // CORRECCIÓN: apuntar al centro del animal
     let anguloObjetivo =
-        (360 - elegido * anguloSector) % 360;
+        (360 - (elegido + 0.5) * anguloSector + 360) % 360;
 
-    let rotacionActual = rotacionRuleta % 360;
+    // Normalizar rotación actual
+    let rotacionActual =
+        ((rotacionRuleta % 360) + 360) % 360;
 
     let distancia;
 
@@ -527,7 +531,6 @@ function girarRuleta(movimientoX) {
     }, 5100);
 
 }
-
 
 /* REINICIAR COLECCION */
 
