@@ -345,16 +345,16 @@ window.addEventListener("resize", function() {
 ===================================== */
 
 let animalesRuleta = [
-    "Escarbato",
-    "Fénix",
-    "Demiguise",
+    "Cerdopin",
+    "Augurey",
+    "Moncalf",
+    "NiffLer",
     "Bowtruckle",
-    "Lechuza negra",
-    "Lemur felino",
-    "Pegaso",
-    "Erizo",
-    "Serpiente de dos cabezas",
-    "Ave zancuda", 
+    "Billybig",
+    "Quilin",
+    "Hipogrifo",
+    "Fenix",
+    "Cerbero", 
 ];
 
 let animalesAtrapados = [];
