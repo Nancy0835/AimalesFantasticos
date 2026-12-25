@@ -445,3 +445,17 @@ footer {
         max-width: 210px;
     }
 }
+.video-portada {
+  width: 100%;
+  max-width: 1000px;
+  margin: 25px auto;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.video-portada video {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
