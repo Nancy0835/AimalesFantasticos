@@ -562,3 +562,19 @@ function reiniciarRuleta() {
 /* INICIAR EVENTOS */
 
 prepararRuleta();
+function volverAlInicio() {
+
+    let botones = document.querySelectorAll("button");
+
+    for (let i = 0; i < botones.length; i++) {
+
+        let accion = botones[i].getAttribute("onclick");
+
+        if (accion && accion.includes("'inicio'")) {
+
+            mostrarPestana("inicio", botones[i]);
+
+            return;
+        }
+    }
+}
