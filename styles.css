@@ -454,19 +454,34 @@ footer {
   display: block;
   object-fit: cover;
 }
-/* VIDEO NEWT SCAMANDER */
+/* VIDEO NEWT - ADAPTABLE A CELULARES Y PC */
 
 .newt-maleta {
-    width: 220px;
-    max-width: 70%;
-    margin: 20px auto;
+    width: 180px;
+    max-width: 65%;
+    margin: 15px auto;
     overflow: hidden;
     border-radius: 12px;
+    box-sizing: border-box;
 }
 
 .newt-maleta video {
-    width: 100%;
-    height: auto;
     display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
     object-fit: contain;
+    box-sizing: border-box;
+}
+
+/* VERSION CELULAR */
+
+@media (max-width: 600px) {
+
+    .newt-maleta {
+        width: 140px;
+        max-width: 55%;
+        margin: 12px auto;
+    }
+
 }
