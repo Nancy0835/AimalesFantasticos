@@ -454,3 +454,19 @@ footer {
   display: block;
   object-fit: cover;
 }
+/* VIDEO NEWT SCAMANDER */
+
+.newt-maleta {
+    width: 220px;
+    max-width: 70%;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.newt-maleta video {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
