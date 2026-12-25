@@ -345,21 +345,16 @@ window.addEventListener("resize", function() {
 ===================================== */
 
 let animalesRuleta = [
-    "Lechuza blanca",
     "Escarbato",
     "Fénix",
     "Demiguise",
     "Bowtruckle",
     "Lechuza negra",
-    "toro",
     "Lemur felino",
-    "Felino fantástico",
     "Pegaso",
-    "Hiedra venenosa",
     "Erizo",
     "Serpiente de dos cabezas",
-    "Ave zancuda",
-    "León" 
+    "Ave zancuda", 
 ];
 
 let animalesAtrapados = [];
