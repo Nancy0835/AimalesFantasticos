@@ -613,9 +613,9 @@ footer {
 @media (max-width: 600px) {
     .video-portada {
         width: 100%;
-        margin: 12px auto;
-    }
-
+        max-width: 1000px;
+        margin: 20px auto;
+ }
     .newt-maleta {
         width: 100%;
         max-width: 1000px;
