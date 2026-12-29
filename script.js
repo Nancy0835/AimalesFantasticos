@@ -346,7 +346,7 @@ window.addEventListener("resize", function() {
 
 let animalesRuleta = [
     "Cerdopin",
-    "Augurey",
+    "Demiguise",
     "Moncalf",
     "NiffLer",
     "Bowtruckle",
