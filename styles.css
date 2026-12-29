@@ -32,7 +32,6 @@ p {
     line-height: 1.8;
 }
 
-
 /* ==================================================
    ENCABEZADO
 ================================================== */
@@ -54,7 +53,6 @@ p {
     margin-top: 12px;
     color: #d5dce5;
 }
-
 
 /* ==================================================
    MENU DE NAVEGACION
@@ -86,7 +84,6 @@ p {
     color: white;
 }
 
-
 /* ==================================================
    CONTENIDO Y PESTAÑAS
 ================================================== */
@@ -109,7 +106,6 @@ p {
     display: block;
 }
 
-
 /* ==================================================
    IMAGENES
 ================================================== */
@@ -130,12 +126,39 @@ p {
     border-radius: 8px;
 }
 
-
 /* ==================================================
+   VIDEO DE PORTADA
+   SIN CONTENEDOR VISUAL
+   RESPETA LA PROPORCION ORIGINAL
+================================================== */
+
+/* El contenedor deja de generar una caja */
+
+.video-portada {
+    display: contents !important;
+}
+
+/* El video se adapta sin deformarse ni recortarse */
+
+.video-portada video {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1000px;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    margin: 25px auto !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
 
 /* ==================================================
    VIDEO DE NEWT
-   AMPLIO Y ADAPTABLE
 ================================================== */
 
 .newt-maleta {
@@ -154,7 +177,6 @@ p {
     border-radius: 15px;
 }
 
-
 /* ==================================================
    PIE DE PAGINA
 ================================================== */
@@ -166,7 +188,6 @@ footer {
     padding: 20px;
     margin-top: 40px;
 }
-
 
 /* ==================================================
    MINI JUEGO
@@ -187,7 +208,6 @@ footer {
     font-size: 15px;
 }
 
-
 /* AREA DEL JUEGO */
 
 .zona-juego {
@@ -203,7 +223,6 @@ footer {
     touch-action: none;
 }
 
-
 /* FONDO DEL JUEGO */
 
 #zonaJuego .fondo-juego {
@@ -218,7 +237,6 @@ footer {
     z-index: 1 !important;
 }
 
-
 /* ANIMALES */
 
 .animal,
@@ -229,7 +247,6 @@ footer {
     z-index: 2 !important;
     pointer-events: none;
 }
-
 
 /* MASCARA */
 
@@ -248,7 +265,6 @@ footer {
 #zonaJuego #mascaraJuego {
     z-index: 3 !important;
 }
-
 
 /* CONTROLES */
 
@@ -271,7 +287,6 @@ footer {
 .boton-reiniciar:hover {
     background-color: #c5a675;
 }
-
 
 /* ==================================================
    RULETA MAGICA
@@ -309,7 +324,6 @@ footer {
     cursor: grabbing;
 }
 
-
 /* INDICADOR */
 
 .indicador-ruleta {
@@ -325,7 +339,6 @@ footer {
     border-top: 35px solid #d5a329;
     filter: drop-shadow(0 2px 3px #333);
 }
-
 
 /* RESULTADOS */
 
@@ -343,7 +356,6 @@ footer {
     font-weight: bold;
     margin: 15px;
 }
-
 
 /* ==================================================
    CARRUSELES DE LA TRILOGIA
@@ -368,7 +380,6 @@ footer {
     object-position: center;
     border-radius: 10px;
 }
-
 
 /* ==================================================
    PORTADAS DE LAS SECCIONES
@@ -404,7 +415,6 @@ footer {
     margin: 0;
 }
 
-
 /* BOTON VOLVER AL INICIO */
 
 .volver-inicio {
@@ -425,7 +435,6 @@ footer {
     background: #b99a50;
     color: #101b35;
 }
-
 
 /* ==================================================
    ADAPTACION PARA TABLETS Y CELULARES
@@ -450,6 +459,15 @@ footer {
 
     .boton {
         padding: 12px 16px;
+    }
+
+    /* VIDEO DE PORTADA */
+
+    .video-portada video {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        margin: 15px auto !important;
     }
 
     /* MINI JUEGO VERTICAL */
@@ -567,9 +585,7 @@ footer {
         height: 34px;
         font-size: 17px;
     }
-
 }
-
 
 /* ==================================================
    AJUSTES PARA CELULARES PEQUEÑOS
@@ -580,59 +596,5 @@ footer {
     .carrusel-pelicula img {
         height: 300px;
         max-width: 210px;
-    }
-
-}
-
-/* =========================================
-   VIDEO DE PORTADA - CORRECCION DEFINITIVA
-   Conserva la proporcion original del archivo
-========================================= */
-
-.video-portada {
-    display: block !important;
-    position: relative;
-    width: 100% !important;
-    max-width: 1000px;
-    height: auto !important;
-    min-height: 0 !important;
-    aspect-ratio: auto !important;
-    margin: 25px auto;
-    padding: 0 !important;
-    border: none !important;
-    overflow: visible !important;
-    background: transparent !important;
-    box-shadow: none !important;
-}
-
-.video-portada video {
-    display: block !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    aspect-ratio: auto !important;
-    object-fit: unset !important;
-    object-position: center !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: none !important;
-    background: transparent !important;
-}
-
-/* VERSION CELULAR */
-
-@media (max-width: 600px) {
-    .video-portada {
-        width: 100% !important;
-        max-width: 100% !important;
-        height: auto !important;
-        margin: 15px auto;
-    }
-
-    .video-portada video {
-        width: 100% !important;
-        height: auto !important;
-        aspect-ratio: auto !important;
     }
 }
