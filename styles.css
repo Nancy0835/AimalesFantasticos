@@ -642,3 +642,56 @@ footer {
         max-width: 210px;
     }
 }
+/* =========================================
+   VIDEO DE PORTADA LIBRE DE LA CAJA INTERIOR
+========================================= */
+
+#inicio .video-portada {
+    display: block;
+    width: calc(100% + 60px);
+    max-width: 1100px;
+    height: auto;
+    margin: 25px 0 25px -30px;
+    padding: 0;
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#inicio .video-portada video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    object-position: center;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+/* CELULARES */
+
+@media (max-width: 700px) {
+
+    #inicio .video-portada {
+        width: calc(100% + 40px);
+        max-width: none;
+        margin: 15px 0 20px -20px;
+    }
+
+    #inicio .video-portada video {
+        width: 100%;
+        height: auto !important;
+        aspect-ratio: auto !important;
+        object-fit: contain !important;
+    }
+
+}
