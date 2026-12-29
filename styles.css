@@ -1,4 +1,9 @@
 
+/* ==================================================
+   ANIMALES FANTASTICOS
+   ESTILOS GENERALES
+================================================== */
+
 /* CONFIGURACION GENERAL */
 
 * {
@@ -12,7 +17,25 @@ body {
     color: #333333;
 }
 
-/* ENCABEZADO */
+h2 {
+    color: #202d40;
+    font-size: 28px;
+}
+
+h3 {
+    color: #b18d59;
+    margin-top: 30px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* ==================================================
+   ENCABEZADO
+================================================== */
 
 .encabezado {
     background-color: #202d40;
@@ -32,7 +55,10 @@ body {
     color: #d5dce5;
 }
 
-/* MENU */
+
+/* ==================================================
+   MENU DE NAVEGACION
+================================================== */
 
 .menu {
     display: flex;
@@ -60,7 +86,10 @@ body {
     color: white;
 }
 
-/* CONTENIDO */
+
+/* ==================================================
+   CONTENIDO Y PESTAÑAS
+================================================== */
 
 .contenedor {
     max-width: 1100px;
@@ -80,22 +109,10 @@ body {
     display: block;
 }
 
-h2 {
-    color: #202d40;
-    font-size: 28px;
-}
 
-h3 {
-    color: #b18d59;
-    margin-top: 30px;
-}
-
-p {
-    line-height: 1.8;
-    font-size: 16px;
-}
-
-/* IMAGENES */
+/* ==================================================
+   IMAGENES
+================================================== */
 
 .imagen-portada {
     width: 100%;
@@ -106,14 +123,64 @@ p {
 }
 
 .imagen-contenido {
+    display: block;
     width: 100%;
     max-width: 650px;
-    display: block;
     margin: 25px auto;
     border-radius: 8px;
 }
 
-/* PIE DE PAGINA */
+
+/* ==================================================
+   VIDEO DE PORTADA - INICIO
+   RESPETA LA PROPORCION ORIGINAL
+================================================== */
+
+.video-portada {
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.video-portada video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 12px;
+}
+
+
+/* ==================================================
+   VIDEO DE NEWT
+   AMPLIO Y ADAPTABLE
+================================================== */
+
+.newt-maleta {
+    width: 100%;
+    max-width: 1000px;
+    margin: 25px auto;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.newt-maleta video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+}
+
+
+/* ==================================================
+   PIE DE PAGINA
+================================================== */
 
 footer {
     background-color: #202d40;
@@ -123,9 +190,12 @@ footer {
     margin-top: 40px;
 }
 
-/* =================================
+
+/* ==================================================
    MINI JUEGO
-================================= */
+================================================== */
+
+/* INSTRUCCIONES */
 
 .instrucciones-juego {
     background-color: #202d40;
@@ -139,6 +209,7 @@ footer {
     margin: 0;
     font-size: 15px;
 }
+
 
 /* AREA DEL JUEGO */
 
@@ -155,7 +226,6 @@ footer {
     touch-action: none;
 }
 
-/* FONDO */
 
 /* FONDO DEL JUEGO */
 
@@ -171,26 +241,18 @@ footer {
     z-index: 1 !important;
 }
 
+
+/* ANIMALES */
+
+.animal,
 #zonaJuego .animal {
     position: absolute;
+    height: auto;
+    object-fit: contain;
     z-index: 2 !important;
     pointer-events: none;
 }
 
-#zonaJuego #mascaraJuego {
-    position: absolute;
-    z-index: 3 !important;
-}
-
-/* ANIMALES */
-
-.animal {
-    position: absolute;
-    height: auto;
-    object-fit: contain;
-    z-index: 2;
-    pointer-events: none;
-}
 
 /* MASCARA */
 
@@ -205,6 +267,11 @@ footer {
     cursor: crosshair;
     touch-action: none;
 }
+
+#zonaJuego #mascaraJuego {
+    z-index: 3 !important;
+}
+
 
 /* CONTROLES */
 
@@ -228,26 +295,187 @@ footer {
     background-color: #c5a675;
 }
 
-/* =================================
-   ADAPTACION PARA CELULARES
-================================= */
+
+/* ==================================================
+   RULETA MAGICA
+================================================== */
+
+#ruleta {
+    text-align: center;
+}
+
+.zona-ruleta {
+    position: relative;
+    width: min(90vw, 480px);
+    aspect-ratio: 1 / 1;
+    margin: 30px auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+}
+
+#ruletaImagen {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: rotate(0deg);
+    transition: transform 5s cubic-bezier(.12,.75,.15,1);
+    cursor: grab;
+    touch-action: none;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+#ruletaImagen:active {
+    cursor: grabbing;
+}
+
+
+/* INDICADOR */
+
+.indicador-ruleta {
+    position: absolute;
+    z-index: 5;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-top: 35px solid #d5a329;
+    filter: drop-shadow(0 2px 3px #333);
+}
+
+
+/* RESULTADOS */
+
+#resultadoRuleta {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #9b7025;
+    margin: 20px auto;
+    min-height: 40px;
+}
+
+#contadorRuleta {
+    text-align: center;
+    font-weight: bold;
+    margin: 15px;
+}
+
+
+/* ==================================================
+   CARRUSELES DE LA TRILOGIA
+================================================== */
+
+.carrusel-pelicula {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 15px 5px 20px;
+    scroll-behavior: smooth;
+    align-items: center;
+}
+
+.carrusel-pelicula img {
+    height: 380px;
+    width: auto;
+    max-width: 260px;
+    flex: 0 0 auto;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 10px;
+}
+
+
+/* ==================================================
+   PORTADAS DE LAS SECCIONES
+================================================== */
+
+.portada-seccion {
+    position: relative;
+    width: 100%;
+    padding: 35px 50px;
+    margin: 0 auto 25px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #101b35,
+        #203c60,
+        #101b35
+    );
+    border: 2px solid #b99a50;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.35);
+}
+
+.portada-seccion h2 {
+    color: #e6c77b;
+    font-size: 30px;
+    letter-spacing: 4px;
+    margin: 5px 0 10px;
+}
+
+.portada-seccion p {
+    color: #f0e5c8;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* BOTON VOLVER AL INICIO */
+
+.volver-inicio {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #d6b65e;
+    border-radius: 50%;
+    background: #172c49;
+    color: #f3d58b;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.volver-inicio:hover {
+    background: #b99a50;
+    color: #101b35;
+}
+
+
+/* ==================================================
+   ADAPTACION PARA TABLETS Y CELULARES
+================================================== */
 
 @media (max-width: 700px) {
+
+    /* ENCABEZADO */
 
     .encabezado h1 {
         font-size: 26px;
     }
+
+    /* CONTENIDO */
 
     .contenedor {
         margin: 15px;
         padding: 20px;
     }
 
+    /* MENU */
+
     .boton {
         padding: 12px 16px;
     }
 
-    /* JUEGO VERTICAL */
+    /* MINI JUEGO VERTICAL */
 
     .zona-juego {
         width: 100%;
@@ -258,7 +486,7 @@ footer {
         margin: 20px auto;
     }
 
-    /* DISTRIBUCION DE LOS 10 ANIMALES */
+    /* POSICIONES DE LOS ANIMALES */
 
     .animal8 {
         left: 8% !important;
@@ -320,6 +548,8 @@ footer {
         width: 24% !important;
     }
 
+    /* INSTRUCCIONES Y CONTROLES */
+
     .instrucciones-juego p {
         font-size: 13px;
     }
@@ -328,76 +558,7 @@ footer {
         padding: 14px 24px;
     }
 
-}
-/* =====================================
-   RULETA MAGICA
-===================================== */
-
-.zona-ruleta {
-    position: relative;
-    width: min(90vw, 480px);
-    aspect-ratio: 1 / 1;
-    margin: 30px auto;
-
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
-
-    cursor: grab;
-}
-
-#ruletaImagen {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    transform: rotate(0deg);
-    transition: transform 5s cubic-bezier(.12,.75,.15,1);
-    cursor: grab;
-}
-
-#ruletaImagen:active {
-    cursor: grabbing;
-}
-#ruletaImagen {
-    touch-action: none;
-    -webkit-user-drag: none;
-    user-select: none;
-}
-.indicador-ruleta {
-    position: absolute;
-    z-index: 5;
-    top: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 16px solid transparent;
-    border-right: 16px solid transparent;
-    border-top: 35px solid #d5a329;
-    filter: drop-shadow(0 2px 3px #333);
-}
-
-#resultadoRuleta {
-    text-align: center;
-    font-size: 24px;
-    font-weight: bold;
-    color: #9b7025;
-    margin: 20px auto;
-    min-height: 40px;
-}
-
-#contadorRuleta {
-    text-align: center;
-    font-weight: bold;
-    margin: 15px;
-}
-
-#ruleta {
-    text-align: center;
-}
-
-@media (max-width: 700px) {
+    /* RULETA */
 
     .zona-ruleta {
         width: min(92vw, 420px);
@@ -408,148 +569,7 @@ footer {
         font-size: 20px;
     }
 
-}
-
-/* =====================================
-   CARRUSELES DE LA TRILOGIA
-===================================== */
-
-.carrusel-pelicula {
-    display: flex;
-    gap: 15px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 15px 5px 20px;
-    scroll-behavior: smooth;
-    align-items: center;
-}
-
-.carrusel-pelicula img {
-    height: 380px;
-    width: auto;
-    max-width: 260px;
-    flex: 0 0 auto;
-    object-fit: contain;
-    object-position: center;
-    border-radius: 10px;
-}
-
-@media (max-width: 600px) {
-    .carrusel-pelicula img {
-        height: 300px;
-        max-width: 210px;
-    }
-}
-.video-portada {
-  width: 100%;
-  max-width: 1000px;
-  margin: 25px auto;
-  overflow: hidden;
-  border-radius: 15px;
-}
-
-.video-portada video {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
-}
-/* VIDEO NEWT - ADAPTABLE A CELULARES Y PC */
-
-.newt-maleta {
-    width: 180px;
-    max-width: 65%;
-    margin: 15px auto;
-    overflow: hidden;
-    border-radius: 12px;
-    box-sizing: border-box;
-}
-
-.newt-maleta video {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-    box-sizing: border-box;
-}
-
-/* VERSION CELULAR */
-
-@media (max-width: 600px) {
-
-    .newt-maleta {
-        width: 140px;
-        max-width: 55%;
-        margin: 12px auto;
-    }
-
-}
-
-/* PORTADAS DE LAS SECCIONES */
-
-.portada-seccion {
-    position: relative;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 35px 50px;
-    margin: 0 auto 25px;
-    text-align: center;
-
-    background:
-        linear-gradient(
-            135deg,
-            #101b35,
-            #203c60,
-            #101b35
-        );
-
-    border: 2px solid #b99a50;
-    border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.35);
-}
-
-.portada-seccion h2 {
-    color: #e6c77b;
-    font-size: 30px;
-    letter-spacing: 4px;
-    margin: 5px 0 10px;
-}
-
-.portada-seccion p {
-    color: #f0e5c8;
-    font-size: 14px;
-    margin: 0;
-}
-
-/* BOTON VOLVER AL INICIO */
-
-.volver-inicio {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-
-    width: 42px;
-    height: 42px;
-
-    border: 1px solid #d6b65e;
-    border-radius: 50%;
-
-    background: #172c49;
-    color: #f3d58b;
-
-    font-size: 21px;
-    cursor: pointer;
-}
-
-.volver-inicio:hover {
-    background: #b99a50;
-    color: #101b35;
-}
-
-/* ADAPTACION CELULAR */
-
-@media (max-width: 600px) {
+    /* PORTADAS */
 
     .portada-seccion {
         padding: 32px 15px;
@@ -573,93 +593,16 @@ footer {
 
 }
 
-/* VIDEO DE PORTADA - RESPETA FORMATO ORIGINAL */
 
-.video-portada {
-    display: block;
-    width: 100%;
-    max-width: 1000px;
-    height: auto;
-    margin: 25px auto;
-    overflow: hidden;
-    border-radius: 15px;
-}
-
-.video-portada video {
-    display: block;
-    width: 100%;
-    height: auto !important;
-    max-width: 100%;
-    aspect-ratio: auto;
-    object-fit: contain;
-    object-position: center;
-    border-radius: 15px;
-}
-
-/* ADAPTACION PARA CELULARES */
-
-/* VIDEO DE PORTADA - ADAPTACION NATIVA */
-
-.video-portada {
-    display: block;
-    width: 100%;
-    max-width: 1000px;
-    margin: 25px auto;
-    padding: 0;
-    border: none;
-    background: transparent;
-}
-
-.video-portada video {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-    margin: 0;
-    padding: 0;
-    border: none;
-    object-fit: fill;
-    background: transparent;
-    border-radius: 12px;
-}
-
-/* CELULARES */
+/* ==================================================
+   AJUSTES PARA CELULARES PEQUEÑOS
+================================================== */
 
 @media (max-width: 600px) {
-    .video-portada {
-        width: 100%;
-        max-width: 100%;
-        margin: 15px auto;
+
+    .carrusel-pelicula img {
+        height: 300px;
+        max-width: 210px;
     }
-
-    .video-portada video {
-        width: 100%;
-        height: auto;
-    }
-}
-
-
-/* VIDEO DE NEWT - FORMATO ORIGINAL */
-
-.newt-maleta {
-    width: 100%;
-    max-width: 1000px;
-    height: auto;
-    margin: 25px auto;
-    overflow: hidden;
-    border-radius: 15px;
-}
-
-.newt-maleta video {
-    display: block;
-    width: 100%;
-    height: auto !important;
-    max-width: 100%;
-    aspect-ratio: auto;
-    object-fit: contain;
-    border-radius: 15px;
-}
-
-}
 
 }
