@@ -132,29 +132,6 @@ p {
 
 
 /* ==================================================
-   VIDEO DE PORTADA - INICIO
-   RESPETA LA PROPORCION ORIGINAL
-================================================== */
-
-.video-portada {
-    display: block;
-    width: 100%;
-    max-width: 1000px;
-    margin: 25px auto;
-    padding: 0;
-    overflow: hidden;
-    border-radius: 12px;
-}
-
-.video-portada video {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    margin: 0;
-    border-radius: 12px;
-}
-
 
 /* ==================================================
    VIDEO DE NEWT
@@ -605,4 +582,57 @@ footer {
         max-width: 210px;
     }
 
+}
+
+/* =========================================
+   VIDEO DE PORTADA - CORRECCION DEFINITIVA
+   Conserva la proporcion original del archivo
+========================================= */
+
+.video-portada {
+    display: block !important;
+    position: relative;
+    width: 100% !important;
+    max-width: 1000px;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    margin: 25px auto;
+    padding: 0 !important;
+    border: none !important;
+    overflow: visible !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.video-portada video {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: unset !important;
+    object-position: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+/* VERSION CELULAR */
+
+@media (max-width: 600px) {
+    .video-portada {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        margin: 15px auto;
+    }
+
+    .video-portada video {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: auto !important;
+    }
 }
