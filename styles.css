@@ -598,6 +598,32 @@ footer {
 
 /* ADAPTACION PARA CELULARES */
 
+
+/* VIDEO DE PORTADA - RESPETA FORMATO ORIGINAL */
+
+.video-portada {
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    margin: 25px auto;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.video-portada video {
+    display: block;
+    width: 100%;
+    height: auto !important;
+    max-width: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 15px;
+}
+
+/* ADAPTACION PARA CELULARES */
+
 @media (max-width: 600px) {
     .video-portada {
         width: 100%;
