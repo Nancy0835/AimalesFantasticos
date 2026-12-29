@@ -635,15 +635,28 @@ footer {
 }
 
 /* AJUSTES PARA CELULARES */
-@media (max-width: 600px) {
-    .video-portada {
-        width: 100%;
-        max-width: 1000px;
-        margin: 20px auto;
- }
-    .newt-maleta {
-        width: 100%;
-        max-width: 1000px;
-        margin: 20px auto;
-    }
+
+/* VIDEO DE NEWT - FORMATO ORIGINAL */
+
+.newt-maleta {
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    margin: 25px auto;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.newt-maleta video {
+    display: block;
+    width: 100%;
+    height: auto !important;
+    max-width: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+}
+
 }
