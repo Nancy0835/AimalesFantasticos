@@ -598,69 +598,46 @@ footer {
 
 /* ADAPTACION PARA CELULARES */
 
-
-/* VIDEO DE PORTADA - RESPETA FORMATO ORIGINAL */
+/* VIDEO DE PORTADA - ADAPTACION NATIVA */
 
 .video-portada {
     display: block;
     width: 100%;
     max-width: 1000px;
-    height: auto;
     margin: 25px auto;
-    overflow: hidden;
-    border-radius: 15px;
+    padding: 0;
+    border: none;
+    background: transparent;
 }
 
 .video-portada video {
     display: block;
     width: 100%;
-    height: auto !important;
+    height: auto;
     max-width: 100%;
-    aspect-ratio: auto;
-    object-fit: contain;
-    object-position: center;
-    border-radius: 15px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    object-fit: fill;
+    background: transparent;
+    border-radius: 12px;
 }
 
-/* ADAPTACION PARA CELULARES */
+/* CELULARES */
 
 @media (max-width: 600px) {
     .video-portada {
         width: 100%;
         max-width: 100%;
-        height: auto;
         margin: 15px auto;
     }
 
     .video-portada video {
         width: 100%;
-        height: auto !important;
-        aspect-ratio: auto;
-        object-fit: contain;
+        height: auto;
     }
 }
 
-
-/* VIDEO DE NEWT - DEBAJO DE LA RULETA */
-.newt-maleta {
-    width: 100%;
-    max-width: 1000px;
-    margin: 25px auto;
-    overflow: hidden;
-    border-radius: 15px;
-    box-sizing: border-box;
-}
-
-.newt-maleta video {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: contain;
-    border-radius: 15px;
-}
-
-/* AJUSTES PARA CELULARES */
 
 /* VIDEO DE NEWT - FORMATO ORIGINAL */
 
