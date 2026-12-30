@@ -675,19 +675,45 @@ function prepararMapaMagico() {
     mapa.innerHTML = "";
 
     mapa.style.position = "relative";
-
-    // IMAGEN BASE
+    mapa.style.overflow = "hidden";
 
     const fondo = document.createElement("img");
 
-    fondo.src = MAGICO.carpeta + "mapa-base.webp";
-
     fondo.className = "imagen-mapa";
-
     fondo.draggable = false;
 
-    mapa.appendChild(fondo);
+    fondo.style.width = "100%";
+    fondo.style.height = "auto";
+    fondo.style.display = "block";
 
+    fondo.onload = function() {
+
+        crearCapasEscondites(
+            capaEscondites,
+            capaAnimales,
+            fondo.naturalWidth,
+            fondo.naturalHeight
+        );
+
+    };
+
+    fondo.onerror = function() {
+        alert("No se pudo cargar el mapa base.");
+    };
+
+    const capaAnimales = document.createElement("div");
+    capaAnimales.className = "capa-animales";
+
+    const capaEscondites = document.createElement("div");
+    capaEscondites.className = "capa-escondites";
+
+    mapa.appendChild(fondo);
+    mapa.appendChild(capaAnimales);
+    mapa.appendChild(capaEscondites);
+
+    fondo.src = "/AimalesFantasticos/imagenes/magizoologos/mapa-base.webp";
+
+}
     // CAPA DE ANIMALES
 
     const capaAnimales = document.createElement("div");
