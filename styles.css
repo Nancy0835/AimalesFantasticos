@@ -1,5 +1,7 @@
 
-/* CONFIGURACION GENERAL */
+/* =================================
+   CONFIGURACION GENERAL
+================================= */
 
 * {
     box-sizing: border-box;
@@ -12,7 +14,9 @@ body {
     color: #333333;
 }
 
-/* ENCABEZADO */
+/* =================================
+   ENCABEZADO
+================================= */
 
 .encabezado {
     background-color: #202d40;
@@ -32,7 +36,9 @@ body {
     color: #d5dce5;
 }
 
-/* MENU */
+/* =================================
+   MENU
+================================= */
 
 .menu {
     display: flex;
@@ -60,7 +66,9 @@ body {
     color: white;
 }
 
-/* CONTENIDO */
+/* =================================
+   CONTENIDO Y PESTAÑAS
+================================= */
 
 .contenedor {
     max-width: 1100px;
@@ -95,7 +103,9 @@ p {
     font-size: 16px;
 }
 
-/* IMAGENES */
+/* =================================
+   IMAGENES
+================================= */
 
 .imagen-portada {
     width: 100%;
@@ -113,7 +123,9 @@ p {
     border-radius: 8px;
 }
 
-/* PIE DE PAGINA */
+/* =================================
+   PIE DE PAGINA
+================================= */
 
 footer {
     background-color: #202d40;
@@ -154,8 +166,6 @@ footer {
     border: 4px solid #c5a675;
     touch-action: none;
 }
-
-/* FONDO */
 
 /* FONDO DEL JUEGO */
 
@@ -327,8 +337,8 @@ footer {
     .boton-reiniciar {
         padding: 14px 24px;
     }
-
 }
+
 /* =====================================
    RULETA MAGICA
 ===================================== */
@@ -338,11 +348,9 @@ footer {
     width: min(90vw, 480px);
     aspect-ratio: 1 / 1;
     margin: 30px auto;
-
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
-
     cursor: grab;
 }
 
@@ -354,16 +362,15 @@ footer {
     transform: rotate(0deg);
     transition: transform 5s cubic-bezier(.12,.75,.15,1);
     cursor: grab;
+    touch-action: none;
+    -webkit-user-drag: none;
+    user-select: none;
 }
 
 #ruletaImagen:active {
     cursor: grabbing;
 }
-#ruletaImagen {
-    touch-action: none;
-    -webkit-user-drag: none;
-    user-select: none;
-}
+
 .indicador-ruleta {
     position: absolute;
     z-index: 5;
@@ -407,7 +414,6 @@ footer {
     #resultadoRuleta {
         font-size: 20px;
     }
-
 }
 
 /* =====================================
@@ -435,26 +441,35 @@ footer {
 }
 
 @media (max-width: 600px) {
+
     .carrusel-pelicula img {
         height: 300px;
         max-width: 210px;
     }
 }
+
+/* =====================================
+   VIDEO DE PORTADA
+===================================== */
+
 .video-portada {
-  width: 100%;
-  max-width: 1000px;
-  margin: 25px auto;
-  overflow: hidden;
-  border-radius: 15px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 25px auto;
+    overflow: hidden;
+    border-radius: 15px;
 }
 
 .video-portada video {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
 }
-/* VIDEO NEWT - ADAPTABLE A CELULARES Y PC */
+
+/* =====================================
+   VIDEO NEWT - ADAPTABLE
+===================================== */
 
 .newt-maleta {
     width: 180px;
@@ -483,10 +498,11 @@ footer {
         max-width: 55%;
         margin: 12px auto;
     }
-
 }
 
-/* PORTADAS DE LAS SECCIONES */
+/* =====================================
+   PORTADAS DE LAS SECCIONES
+===================================== */
 
 .portada-seccion {
     position: relative;
@@ -495,15 +511,12 @@ footer {
     padding: 35px 50px;
     margin: 0 auto 25px;
     text-align: center;
-
-    background:
-        linear-gradient(
-            135deg,
-            #101b35,
-            #203c60,
-            #101b35
-        );
-
+    background: linear-gradient(
+        135deg,
+        #101b35,
+        #203c60,
+        #101b35
+    );
     border: 2px solid #b99a50;
     border-radius: 14px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.35);
@@ -528,16 +541,12 @@ footer {
     position: absolute;
     top: 12px;
     left: 12px;
-
     width: 42px;
     height: 42px;
-
     border: 1px solid #d6b65e;
     border-radius: 50%;
-
     background: #172c49;
     color: #f3d58b;
-
     font-size: 21px;
     cursor: pointer;
 }
@@ -570,10 +579,11 @@ footer {
         height: 34px;
         font-size: 17px;
     }
-
 }
 
-/* VIDEO DE PORTADA - RESPETA FORMATO ORIGINAL */
+/* =====================================
+   VIDEO DE PORTADA - RESPETA FORMATO
+===================================== */
 
 .video-portada {
     display: block;
@@ -599,6 +609,7 @@ footer {
 /* ADAPTACION PARA CELULARES */
 
 @media (max-width: 600px) {
+
     .video-portada {
         width: 100%;
         max-width: 100%;
@@ -614,8 +625,10 @@ footer {
     }
 }
 
+/* =====================================
+   VIDEO DE NEWT - DEBAJO DE LA RULETA
+===================================== */
 
-/* VIDEO DE NEWT - DEBAJO DE LA RULETA */
 .newt-maleta {
     width: 100%;
     max-width: 1000px;
@@ -635,12 +648,15 @@ footer {
 }
 
 /* AJUSTES PARA CELULARES */
+
 @media (max-width: 600px) {
+
     .video-portada {
         width: 100%;
         max-width: 1000px;
         margin: 20px auto;
- }
+    }
+
     .newt-maleta {
         width: 100%;
         max-width: 1000px;
@@ -648,34 +664,273 @@ footer {
     }
 }
 
+/* =====================================
+   MAGIZOOLOGOS
+   NUEVA SECCION
+===================================== */
 
-#magizoologos .instrucciones-magizo { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin: 20px auto; font-weight: bold; }
-#mapaMagico { position: relative; width: 100%; max-width: 850px; margin: 20px auto; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
-#mapaMagico .imagen-mapa { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-#mapaMagico .capa-animales, #mapaMagico .capa-escondites { position: absolute; inset: 0; width: 100%; height: 100%; }
-#mapaMagico .capa-animales { z-index: 2; pointer-events: none; }
-#mapaMagico .capa-escondites { z-index: 3; pointer-events: auto; }
-#mapaMagico .grupo-escondite { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: auto; }
-#mapaMagico .capa-escondite { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: fill; pointer-events: auto; transform-origin: center center; transition: transform .8s ease, opacity .8s ease; user-select: none; -webkit-user-drag: none; }
-#mapaMagico .grupo-escondite.abierto .capa-escondite { transform: translateY(-65%); opacity: 0; pointer-events: none; }
-#mapaMagico .animal-magico { position: absolute; height: auto; object-fit: contain; opacity: 0; visibility: hidden; z-index: 2; cursor: grab; pointer-events: none; user-select: none; -webkit-user-drag: none; touch-action: none; transition: opacity .4s ease; }
-#mapaMagico .animal-magico.descubierto { opacity: 1; visibility: visible; pointer-events: auto; }
-#mapaMagico .animal-magico.arrastrando { position: fixed !important; opacity: 1 !important; visibility: visible !important; pointer-events: none !important; z-index: 10005 !important; cursor: grabbing; transition: none !important; }
-#magizoologos .maleta-magica { position: fixed; z-index: 10000; right: 18px; bottom: 18px; width: 120px; padding: 7px; border: 2px solid #c69a51; border-radius: 14px; background: rgba(31,35,29,.96); color: white; text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,.4); transition: transform .3s ease; }
-#magizoologos .maleta-magica img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
-#magizoologos .contador-maleta { position: absolute; top: -10px; right: -10px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #b58b42; border: 2px solid white; color: white; font-weight: bold; }
-#magizoologos .mensaje-maleta { font-size: 10px; margin-top: 4px; }
-#magizoologos .maleta-magica.recibiendo { transform: scale(1.15) rotate(-5deg); box-shadow: 0 0 25px #e8bd62; }
-.pestana:not(.activa) .maleta-magica { display: none; }
-#magizoologos .coleccion-magizoologos { max-width: 900px; margin: 35px auto; padding: 20px; background: rgba(120,94,55,.10); border-radius: 15px; text-align: center; }
-#magizoologos .album-magico { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin: 20px auto; }
-#magizoologos .tarjeta-criatura { padding: 8px; border-radius: 10px; background: rgba(255,255,255,.8); box-shadow: 0 2px 8px rgba(0,0,0,.15); }
-#magizoologos .tarjeta-criatura img { width: 100%; height: 100px; object-fit: contain; }
-#magizoologos .tarjeta-criatura p { margin: 5px 0; font-size: 13px; font-weight: bold; }
+/* INSTRUCCIONES */
+
+#magizoologos .instrucciones-magizo {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px auto;
+    font-weight: bold;
+}
+
+/* MAPA PRINCIPAL */
+
+#mapaMagico {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+    margin: 20px auto;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+}
+
+/* IMAGEN DEL MAPA */
+
+#mapaMagico .imagen-mapa {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* CAPAS SUPERPUESTAS */
+
+#mapaMagico .capa-animales,
+#mapaMagico .capa-escondites {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#mapaMagico .capa-animales {
+    z-index: 2;
+    pointer-events: none;
+}
+
+#mapaMagico .capa-escondites {
+    z-index: 3;
+    pointer-events: auto;
+}
+
+/* GRUPOS DE ESCONDITES */
+
+#mapaMagico .grupo-escondite {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+}
+
+/* IMAGENES DE LOS ESCONDITES */
+
+#mapaMagico .capa-escondite {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: auto;
+    transform-origin: center center;
+    transition: transform .8s ease, opacity .8s ease;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* ANIMACION AL DESCUBRIR */
+
+#mapaMagico .grupo-escondite.abierto .capa-escondite {
+    transform: translateY(-65%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ANIMALES OCULTOS */
+
+#mapaMagico .animal-magico {
+    position: absolute;
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 2;
+    cursor: grab;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    touch-action: none;
+    transition: opacity .4s ease;
+}
+
+/* ANIMALES DESCUBIERTOS */
+
+#mapaMagico .animal-magico.descubierto {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ANIMAL DURANTE EL ARRASTRE */
+
+#mapaMagico .animal-magico.arrastrando {
+    position: fixed !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+    z-index: 10005 !important;
+    cursor: grabbing;
+    transition: none !important;
+}
+
+/* =====================================
+   MALETA MAGICA
+===================================== */
+
+#magizoologos .maleta-magica {
+    position: fixed;
+    z-index: 10000;
+    right: 18px;
+    bottom: 18px;
+    width: 120px;
+    padding: 7px;
+    border: 2px solid #c69a51;
+    border-radius: 14px;
+    background: rgba(31,35,29,.96);
+    color: white;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(0,0,0,.4);
+    transition: transform .3s ease;
+}
+
+#magizoologos .maleta-magica img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+#magizoologos .contador-maleta {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #b58b42;
+    border: 2px solid white;
+    color: white;
+    font-weight: bold;
+}
+
+#magizoologos .mensaje-maleta {
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+#magizoologos .maleta-magica.recibiendo {
+    transform: scale(1.15) rotate(-5deg);
+    box-shadow: 0 0 25px #e8bd62;
+}
+
+/* OCULTAR MALETA FUERA DE SU PESTAÑA */
+
+.pestana:not(.activa) .maleta-magica {
+    display: none;
+}
+
+/* =====================================
+   COLECCION Y ALBUM MAGICO
+===================================== */
+
+#magizoologos .coleccion-magizoologos {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 20px;
+    background: rgba(120,94,55,.10);
+    border-radius: 15px;
+    text-align: center;
+}
+
+#magizoologos .album-magico {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 12px;
+    margin: 20px auto;
+}
+
+#magizoologos .tarjeta-criatura {
+    padding: 8px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.8);
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+#magizoologos .tarjeta-criatura img {
+    width: 100%;
+    height: 100px;
+    object-fit: contain;
+}
+
+#magizoologos .tarjeta-criatura p {
+    margin: 5px 0;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* =====================================
+   MAGIZOOLOGOS - CELULARES
+===================================== */
+
 @media (max-width: 600px) {
-  #mapaMagico { width: 100%; margin: 10px auto; }
-  #magizoologos .maleta-magica { width: 88px; right: 8px; bottom: 10px; padding: 5px; }
-  #magizoologos .album-magico { grid-template-columns: repeat(3,1fr); gap: 8px; }
-  #magizoologos .tarjeta-criatura img { height: 75px; }
-  #magizoologos .coleccion-magizoologos { padding: 12px; }
+
+    #mapaMagico {
+        width: 100%;
+        max-width: 100%;
+        margin: 10px auto;
+    }
+
+    #magizoologos .instrucciones-magizo {
+        gap: 8px;
+        font-size: 13px;
+        padding: 0 5px;
+    }
+
+    #magizoologos .maleta-magica {
+        width: 88px;
+        right: 8px;
+        bottom: 10px;
+        padding: 5px;
+    }
+
+    #magizoologos .album-magico {
+        grid-template-columns: repeat(3,1fr);
+        gap: 8px;
+    }
+
+    #magizoologos .tarjeta-criatura img {
+        height: 75px;
+    }
+
+    #magizoologos .coleccion-magizoologos {
+        padding: 12px;
+    }
 }
