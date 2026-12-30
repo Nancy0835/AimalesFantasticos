@@ -795,7 +795,15 @@ function crearCapasEscondites(
         animal.style.width = posicion.w + "%";
 
         capaAnimales.appendChild(animal);
-
+capaAnimales.style.position = "absolute";
+capaAnimales.style.inset = "0";
+capaAnimales.style.width = "100%";
+capaAnimales.style.height = "100%";
+capaAnimales.style.pointerEvents = "none";
+       grupo.style.position = "absolute";
+grupo.style.inset = "0";
+grupo.style.width = "100%";
+grupo.style.height = "100%";
         // ESCONDITE CON CONTEXTO COMPLETO
 
         const tapa = document.createElement("img");
@@ -815,7 +823,15 @@ function crearCapasEscondites(
         grupo.appendChild(tapa);
 
         capaEscondites.appendChild(grupo);
-
+capaEscondites.style.position = "absolute";
+capaEscondites.style.inset = "0";
+capaEscondites.style.width = "100%";
+capaEscondites.style.height = "100%";
+capaEscondites.style.zIndex = "3";
+       grupo.style.position = "absolute";
+grupo.style.inset = "0";
+grupo.style.width = "100%";
+grupo.style.height = "100%";
         const datos = {
             id: i,
             imagen: tapa,
@@ -831,19 +847,36 @@ function crearCapasEscondites(
 
         // PREPARAR DETECCIÓN DE TRANSPARENCIA
 
-        tapa.onload = function() {
+    function prepararDeteccion(datos) {
 
-            prepararDeteccion(datos);
+    const canvas = document.createElement("canvas");
 
-        };
+    // Mantener la proporción original del escondite
 
-        tapa.onerror = function() {
+    canvas.width = 500;
 
-            console.error(
-                "No se pudo cargar escondite-" + i + ".png"
-            );
+    canvas.height = Math.round(
+        500 * datos.imagen.naturalHeight /
+        datos.imagen.naturalWidth
+    );
 
-        };
+    const contexto = canvas.getContext("2d", {
+        willReadFrequently: true
+    });
+
+    contexto.drawImage(
+        datos.imagen,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    datos.canvas = canvas;
+    datos.contexto = contexto;
+    datos.cargado = true;
+
+}
 
         // ARRASTRAR ANIMAL
 
@@ -916,6 +949,45 @@ function detectarEscondite(event) {
     if (x < 0 || x > 1 || y < 0 || y > 1) {
         return;
     }
+
+    for (let i = esconditesMagicos.length - 1; i >= 0; i--) {
+
+        const datos = esconditesMagicos[i];
+
+        if (datos.abierto || !datos.cargado) {
+            continue;
+        }
+
+        const px = Math.floor(x * datos.canvas.width);
+        const py = Math.floor(y * datos.canvas.height);
+
+        if (
+            px < 0 ||
+            py < 0 ||
+            px >= datos.canvas.width ||
+            py >= datos.canvas.height
+        ) {
+            continue;
+        }
+
+        const pixel = datos.contexto.getImageData(
+            px,
+            py,
+            1,
+            1
+        ).data;
+
+        if (pixel[3] > 30) {
+
+            abrirEscondite(datos);
+
+            return;
+
+        }
+
+    }
+
+}
 
     // Convertir coordenadas a la miniatura
 
