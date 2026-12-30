@@ -588,10 +588,11 @@ function volverAlInicio() {
 const MAGICO = {
     carpetaAnimales: "imagenes/animales/",
     carpetaEscondites: "imagenes/magizoologos/escondites/",
-    mapa: "/AimalesFantasticos/imagenes/magizoologos/mapa-base.webp",
+    mapa: "imagenes/magizoologos/mapa-base.webp",
     total: 16,
     almacenamiento: "coleccionMagizoologos"
 };
+
 let criaturasCapturadas = [];
 let juegoMagicoPreparado = false;
 let esconditesMagicos = [];
@@ -766,8 +767,7 @@ function crearCapasEscondites(
 
         const animal = document.createElement("img");
 
-        animal.src = MAGICO.carpeta +
-            "animales/" + i + ".png";
+        animal.src = MAGICO.carpetaAnimales + i + ".png";
 
         animal.className = "animal-magico";
         animal.alt = "Criatura mágica " + i;
@@ -787,8 +787,8 @@ function crearCapasEscondites(
 
         const tapa = document.createElement("img");
 
-        tapa.src = MAGICO.carpeta +
-            "escondites/escondite-" + i + ".png";
+        tapa.src = MAGICO.carpetaEscondites +
+            "escondite-" + i + ".png";
 
         tapa.className = "capa-escondite";
         tapa.draggable = false;
@@ -1177,8 +1177,7 @@ function actualizarAlbumMagico() {
 
         const imagen = document.createElement("img");
 
-        imagen.src = MAGICO.carpeta +
-            "animales/" + id + ".png";
+        imagen.src = MAGICO.carpetaAnimales + id + ".png";
 
         imagen.alt = "Criatura " + id;
 
