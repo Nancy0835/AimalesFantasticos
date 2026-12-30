@@ -586,12 +586,12 @@ function volverAlInicio() {
 ========================================== */
 
 const MAGICO = {
-    carpeta: "imagenes/magizoologos/",
+    carpetaAnimales: "imagenes/animales/",
+    carpetaEscondites: "imagenes/magizoologos/escondites/",
     mapa: "/AimalesFantasticos/imagenes/magizoologos/mapa-base.webp",
     total: 16,
     almacenamiento: "coleccionMagizoologos"
 };
-
 let criaturasCapturadas = [];
 let juegoMagicoPreparado = false;
 let esconditesMagicos = [];
