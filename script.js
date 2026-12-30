@@ -680,7 +680,7 @@ function prepararMapaMagico() {
 
     const fondo = document.createElement("img");
 
-    fondo.src = MAGICO.carpeta + "mapa-base.png";
+    fondo.src = MAGICO.carpeta + "mapa-base.webp";
 
     fondo.className = "imagen-mapa";
 
