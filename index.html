@@ -340,6 +340,97 @@
         </div>
     </section>
 
+<!-- =================================
+     PESTAÑA 5: MAGIZOÓLOGOS
+================================== -->
+
+<section id="magizoologos" class="pestana">
+
+    <div class="portada-seccion">
+
+        <button class="volver-inicio"
+                onclick="volverAlInicio()"
+                title="Volver al inicio">
+            🏠
+        </button>
+
+        <h2>MAGIZOÓLOGOS</h2>
+
+        <p>Una expedición en busca de criaturas mágicas</p>
+
+    </div>
+
+    <h2>La expedición comienza...</h2>
+
+    <p class="texto-magizoologos">
+        Explorá este territorio mágico.
+        Tocá los escondites, descubrí las criaturas
+        que se ocultan y arrastralas hasta tu maleta.
+    </p>
+
+    <div class="instrucciones-magizo">
+        <span>🔎 Explorá</span>
+        <span>🐾 Descubrí</span>
+        <span>🧳 Capturá</span>
+    </div>
+
+    <!-- MAPA INTERACTIVO -->
+
+    <div id="mapaMagico" class="mapa-magico">
+
+        <img
+            src="imagenes/magizoologos/mapa-base.png"
+            class="imagen-mapa"
+            alt="Mapa del territorio mágico"
+            draggable="false"
+        >
+
+        <!-- LOS 16 ESCONDITES SE GENERAN CON JAVASCRIPT -->
+
+    </div>
+
+    <!-- MALETA FLOTANTE -->
+
+    <div id="maletaMagica" class="maleta-magica">
+
+        <img
+            src="imagenes/magizoologos/maleta.png"
+            alt="Maleta mágica"
+            draggable="false"
+        >
+
+        <div class="contador-maleta">
+            <span id="cantidadCapturados">0</span>/16
+        </div>
+
+        <div class="mensaje-maleta">
+            ¡Arrastrá aquí tu criatura!
+        </div>
+
+    </div>
+
+    <!-- COLECCIÓN -->
+
+    <div class="coleccion-magizoologos">
+
+        <h3>Mi colección de criaturas</h3>
+
+        <p id="mensajeColeccion">
+            Todavía no capturaste ninguna criatura.
+        </p>
+
+        <div id="albumMagico" class="album-magico"></div>
+
+        <button
+            class="boton-reiniciar"
+            onclick="reiniciarMagizoologos()">
+            Reiniciar expedición
+        </button>
+
+    </div>
+
+</section>
+
 </main>
 
 
