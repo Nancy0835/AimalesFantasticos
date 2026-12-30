@@ -1,3 +1,654 @@
+
+/* CONFIGURACION GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f3f3f3;
+    color: #333333;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    background-color: #202d40;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: 36px;
+    letter-spacing: 3px;
+}
+
+.encabezado p {
+    margin-top: 12px;
+    color: #d5dce5;
+}
+
+/* MENU */
+
+.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background-color: white;
+    padding: 15px;
+}
+
+.boton {
+    border: none;
+    background-color: #e8e8e8;
+    color: #333333;
+    padding: 13px 25px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.boton:hover,
+.boton.activo {
+    background-color: #c5a675;
+    color: white;
+}
+
+/* CONTENIDO */
+
+.contenedor {
+    max-width: 1100px;
+    min-height: 450px;
+    margin: 35px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.pestana {
+    display: none;
+}
+
+.pestana.activa {
+    display: block;
+}
+
+h2 {
+    color: #202d40;
+    font-size: 28px;
+}
+
+h3 {
+    color: #b18d59;
+    margin-top: 30px;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+/* IMAGENES */
+
+.imagen-portada {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.imagen-contenido {
+    width: 100%;
+    max-width: 650px;
+    display: block;
+    margin: 25px auto;
+    border-radius: 8px;
+}
+
+/* PIE DE PAGINA */
+
+footer {
+    background-color: #202d40;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* =================================
+   MINI JUEGO
+================================= */
+
+.instrucciones-juego {
+    background-color: #202d40;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.instrucciones-juego p {
+    margin: 0;
+    font-size: 15px;
+}
+
+/* AREA DEL JUEGO */
+
+.zona-juego {
+    position: relative;
+    width: 100%;
+    max-width: 950px;
+    aspect-ratio: 16 / 9;
+    margin: 25px auto;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #202d40;
+    border: 4px solid #c5a675;
+    touch-action: none;
+}
+
+/* FONDO */
+
+/* FONDO DEL JUEGO */
+
+#zonaJuego .fondo-juego {
+    position: absolute !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    left: 0;
+    top: 0;
+    object-fit: cover !important;
+    object-position: center;
+    z-index: 1 !important;
+}
+
+#zonaJuego .animal {
+    position: absolute;
+    z-index: 2 !important;
+    pointer-events: none;
+}
+
+#zonaJuego #mascaraJuego {
+    position: absolute;
+    z-index: 3 !important;
+}
+
+/* ANIMALES */
+
+.animal {
+    position: absolute;
+    height: auto;
+    object-fit: contain;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* MASCARA */
+
+#mascaraJuego {
+    position: absolute;
+    display: block;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+/* CONTROLES */
+
+.controles-juego {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.boton-reiniciar {
+    background-color: #202d40;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 28px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton-reiniciar:hover {
+    background-color: #c5a675;
+}
+
+/* =================================
+   ADAPTACION PARA CELULARES
+================================= */
+
+@media (max-width: 700px) {
+
+    .encabezado h1 {
+        font-size: 26px;
+    }
+
+    .contenedor {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    .boton {
+        padding: 12px 16px;
+    }
+
+    /* JUEGO VERTICAL */
+
+    .zona-juego {
+        width: 100%;
+        max-width: 430px;
+        aspect-ratio: 9 / 16;
+        border-width: 2px;
+        border-radius: 10px;
+        margin: 20px auto;
+    }
+
+    /* DISTRIBUCION DE LOS 10 ANIMALES */
+
+    .animal8 {
+        left: 8% !important;
+        top: 4% !important;
+        width: 24% !important;
+    }
+
+    .animal2 {
+        left: 56% !important;
+        top: 4% !important;
+        width: 34% !important;
+    }
+
+    .animal3 {
+        left: 8% !important;
+        top: 23% !important;
+        width: 34% !important;
+    }
+
+    .animal7 {
+        left: 56% !important;
+        top: 23% !important;
+        width: 34% !important;
+    }
+
+    .animal0 {
+        left: 8% !important;
+        top: 42% !important;
+        width: 24% !important;
+    }
+
+    .animal6 {
+        left: 56% !important;
+        top: 42% !important;
+        width: 34% !important;
+    }
+
+    .animal4 {
+        left: 8% !important;
+        top: 61% !important;
+        width: 24% !important;
+    }
+
+    .animal1 {
+        left: 56% !important;
+        top: 61% !important;
+        width: 34% !important;
+    }
+
+    .animal9 {
+        left: 8% !important;
+        top: 80% !important;
+        width: 34% !important;
+    }
+
+    .animal15 {
+        left: 56% !important;
+        top: 80% !important;
+        width: 24% !important;
+    }
+
+    .instrucciones-juego p {
+        font-size: 13px;
+    }
+
+    .boton-reiniciar {
+        padding: 14px 24px;
+    }
+
+}
+/* =====================================
+   RULETA MAGICA
+===================================== */
+
+.zona-ruleta {
+    position: relative;
+    width: min(90vw, 480px);
+    aspect-ratio: 1 / 1;
+    margin: 30px auto;
+
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+
+    cursor: grab;
+}
+
+#ruletaImagen {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: rotate(0deg);
+    transition: transform 5s cubic-bezier(.12,.75,.15,1);
+    cursor: grab;
+}
+
+#ruletaImagen:active {
+    cursor: grabbing;
+}
+#ruletaImagen {
+    touch-action: none;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+.indicador-ruleta {
+    position: absolute;
+    z-index: 5;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-top: 35px solid #d5a329;
+    filter: drop-shadow(0 2px 3px #333);
+}
+
+#resultadoRuleta {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #9b7025;
+    margin: 20px auto;
+    min-height: 40px;
+}
+
+#contadorRuleta {
+    text-align: center;
+    font-weight: bold;
+    margin: 15px;
+}
+
+#ruleta {
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+
+    .zona-ruleta {
+        width: min(92vw, 420px);
+        margin: 20px auto;
+    }
+
+    #resultadoRuleta {
+        font-size: 20px;
+    }
+
+}
+
+/* =====================================
+   CARRUSELES DE LA TRILOGIA
+===================================== */
+
+.carrusel-pelicula {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 15px 5px 20px;
+    scroll-behavior: smooth;
+    align-items: center;
+}
+
+.carrusel-pelicula img {
+    height: 380px;
+    width: auto;
+    max-width: 260px;
+    flex: 0 0 auto;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    .carrusel-pelicula img {
+        height: 300px;
+        max-width: 210px;
+    }
+}
+.video-portada {
+  width: 100%;
+  max-width: 1000px;
+  margin: 25px auto;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.video-portada video {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+/* VIDEO NEWT - ADAPTABLE A CELULARES Y PC */
+
+.newt-maleta {
+    width: 180px;
+    max-width: 65%;
+    margin: 15px auto;
+    overflow: hidden;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.newt-maleta video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    box-sizing: border-box;
+}
+
+/* VERSION CELULAR */
+
+@media (max-width: 600px) {
+
+    .newt-maleta {
+        width: 140px;
+        max-width: 55%;
+        margin: 12px auto;
+    }
+
+}
+
+/* PORTADAS DE LAS SECCIONES */
+
+.portada-seccion {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 35px 50px;
+    margin: 0 auto 25px;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #101b35,
+            #203c60,
+            #101b35
+        );
+
+    border: 2px solid #b99a50;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.35);
+}
+
+.portada-seccion h2 {
+    color: #e6c77b;
+    font-size: 30px;
+    letter-spacing: 4px;
+    margin: 5px 0 10px;
+}
+
+.portada-seccion p {
+    color: #f0e5c8;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* BOTON VOLVER AL INICIO */
+
+.volver-inicio {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid #d6b65e;
+    border-radius: 50%;
+
+    background: #172c49;
+    color: #f3d58b;
+
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.volver-inicio:hover {
+    background: #b99a50;
+    color: #101b35;
+}
+
+/* ADAPTACION CELULAR */
+
+@media (max-width: 600px) {
+
+    .portada-seccion {
+        padding: 32px 15px;
+        margin-bottom: 18px;
+    }
+
+    .portada-seccion h2 {
+        font-size: 21px;
+        letter-spacing: 2px;
+    }
+
+    .portada-seccion p {
+        font-size: 12px;
+    }
+
+    .volver-inicio {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+    }
+
+}
+
+/* VIDEO DE PORTADA - RESPETA FORMATO ORIGINAL */
+
+.video-portada {
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    margin: 25px auto;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.video-portada video {
+    display: block;
+    width: 100%;
+    height: auto !important;
+    max-width: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 15px;
+}
+
+/* ADAPTACION PARA CELULARES */
+
+@media (max-width: 600px) {
+    .video-portada {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        margin: 15px auto;
+    }
+
+    .video-portada video {
+        width: 100%;
+        height: auto !important;
+        aspect-ratio: auto;
+        object-fit: contain;
+    }
+}
+
+
+/* VIDEO DE NEWT - DEBAJO DE LA RULETA */
+.newt-maleta {
+    width: 100%;
+    max-width: 1000px;
+    margin: 25px auto;
+    overflow: hidden;
+    border-radius: 15px;
+    box-sizing: border-box;
+}
+
+.newt-maleta video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+/* AJUSTES PARA CELULARES */
+@media (max-width: 600px) {
+    .video-portada {
+        width: 100%;
+        max-width: 1000px;
+        margin: 20px auto;
+ }
+    .newt-maleta {
+        width: 100%;
+        max-width: 1000px;
+        margin: 20px auto;
+    }
+}
+
+
 #magizoologos .instrucciones-magizo { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin: 20px auto; font-weight: bold; }
 #mapaMagico { position: relative; width: 100%; max-width: 850px; margin: 20px auto; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
 #mapaMagico .imagen-mapa { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none; }
