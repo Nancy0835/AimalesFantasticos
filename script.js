@@ -1139,7 +1139,7 @@ function abrirEscondite(datos) {
 
         datos.animal.classList.add("descubierto");
 
-    }, 1100);
+    }, 200);
 
 }
 
