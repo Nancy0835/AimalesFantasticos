@@ -599,29 +599,9 @@ let esconditesMagicos = [];
 let animalArrastrado = null;
 
 
-// POSICIONES DE LOS ANIMALES
-
-const posicionesAnimales = [
-    {x: 10, y: 5, w: 5},
-    {x: 65, y: 11, w: 5},
-    {x: 35, y: 17, w: 5},
-    {x: 10, y: 23, w: 5},
-    {x: 67, y: 29, w: 5},
-    {x: 35, y: 35, w: 5},
-    {x: 10, y: 41, w: 5},
-    {x: 68, y: 47, w: 5},
-    {x: 37, y: 53, w: 5},
-    {x: 10, y: 59, w: 5},
-    {x: 65, y: 65, w: 5},
-    {x: 36, y: 71, w: 5},
-    {x: 10, y: 77, w: 5},
-    {x: 66, y: 83, w: 5},
-    {x: 37, y: 89, w: 5},
-    {x: 68, y: 94, w: 5}
-];
-
-
-// INICIAR
+/* ==========================================
+   INICIAR
+========================================== */
 
 function iniciarMagizoologos() {
 
@@ -632,12 +612,13 @@ function iniciarMagizoologos() {
     if (!mapa) return;
 
     cargarCriaturasMagicas();
-
     prepararMapaMagico();
 }
 
 
-// CARGAR COLECCIÓN
+/* ==========================================
+   CARGAR COLECCIÓN
+========================================== */
 
 function cargarCriaturasMagicas() {
 
@@ -664,7 +645,9 @@ function cargarCriaturasMagicas() {
 }
 
 
-// PREPARAR MAPA Y CAPAS
+/* ==========================================
+   PREPARAR MAPA Y CAPAS
+========================================== */
 
 function prepararMapaMagico() {
 
@@ -688,17 +671,18 @@ function prepararMapaMagico() {
     fondo.style.display = "block";
 
     const capaAnimales = document.createElement("div");
-    capaAnimales.className = "capa-animales";
 
+    capaAnimales.className = "capa-animales";
     capaAnimales.style.position = "absolute";
     capaAnimales.style.inset = "0";
     capaAnimales.style.width = "100%";
     capaAnimales.style.height = "100%";
     capaAnimales.style.pointerEvents = "none";
+    capaAnimales.style.zIndex = "2";
 
     const capaEscondites = document.createElement("div");
-    capaEscondites.className = "capa-escondites";
 
+    capaEscondites.className = "capa-escondites";
     capaEscondites.style.position = "absolute";
     capaEscondites.style.inset = "0";
     capaEscondites.style.width = "100%";
@@ -733,10 +717,13 @@ function prepararMapaMagico() {
     };
 
     fondo.src = MAGICO.mapa;
+
 }
 
 
-// CREAR LOS 16 ESCONDITES Y ANIMALES
+/* ==========================================
+   CREAR ESCONDITES Y ANIMALES
+========================================== */
 
 function crearCapasEscondites(
     capaEscondites,
@@ -773,13 +760,10 @@ function crearCapasEscondites(
         animal.alt = "Criatura mágica " + i;
         animal.draggable = false;
 
-        const posicion = posicionesAnimales[i - 1];
-
         animal.style.position = "absolute";
-        animal.style.left = posicion.x + "%";
-        animal.style.top = posicion.y + "%";
-        animal.style.width = posicion.w + "%";
+        animal.style.display = "none";
         animal.style.pointerEvents = "auto";
+        animal.style.zIndex = "2";
 
         capaAnimales.appendChild(animal);
 
@@ -809,19 +793,42 @@ function crearCapasEscondites(
             canvas: null,
             contexto: null,
             abierto: false,
-            cargado: false
+            cargado: false,
+            posicion: null
         };
 
         esconditesMagicos.push(datos);
 
         tapa.onload = function() {
+
             prepararDeteccion(datos);
+
         };
 
         tapa.onerror = function() {
+
             console.error(
                 "No se pudo cargar el escondite " + i
             );
+
+        };
+
+        // POSICIÓN DEL ANIMAL AL CARGAR
+
+        animal.onload = function() {
+
+            if (datos.posicion) {
+                posicionarAnimal(datos);
+            }
+
+        };
+
+        animal.onerror = function() {
+
+            console.error(
+                "No se pudo cargar el animal " + i
+            );
+
         };
 
         // ARRASTRAR ANIMAL
@@ -829,7 +836,9 @@ function crearCapasEscondites(
         animal.addEventListener(
             "pointerdown",
             function(event) {
+
                 comenzarArrastre(event, datos);
+
             }
         );
 
@@ -841,21 +850,20 @@ function crearCapasEscondites(
     );
 
     actualizarAlbumMagico();
+
 }
 
 
-// PREPARAR TRANSPARENCIA DE LOS ESCONDITES
+/* ==========================================
+   DETECTAR ÁREA VISIBLE DEL ESCONDITE
+========================================== */
 
 function prepararDeteccion(datos) {
 
     const canvas = document.createElement("canvas");
 
-    canvas.width = 500;
-
-    canvas.height = Math.round(
-        500 * datos.imagen.naturalHeight /
-        datos.imagen.naturalWidth
-    );
+    canvas.width = datos.imagen.naturalWidth;
+    canvas.height = datos.imagen.naturalHeight;
 
     const contexto = canvas.getContext("2d", {
         willReadFrequently: true
@@ -869,13 +877,126 @@ function prepararDeteccion(datos) {
         canvas.height
     );
 
+    const pixeles = contexto.getImageData(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    ).data;
+
+    let minimoX = canvas.width;
+    let minimoY = canvas.height;
+    let maximoX = 0;
+    let maximoY = 0;
+
+    let encontrados = false;
+
+    for (let y = 0; y < canvas.height; y++) {
+
+        for (let x = 0; x < canvas.width; x++) {
+
+            const indice = (y * canvas.width + x) * 4;
+
+            if (pixeles[indice + 3] > 30) {
+
+                encontrados = true;
+
+                if (x < minimoX) minimoX = x;
+                if (y < minimoY) minimoY = y;
+                if (x > maximoX) maximoX = x;
+                if (y > maximoY) maximoY = y;
+
+            }
+
+        }
+
+    }
+
+    if (!encontrados) {
+
+        console.error(
+            "El escondite " + datos.id + " está completamente transparente."
+        );
+
+        return;
+
+    }
+
     datos.canvas = canvas;
     datos.contexto = contexto;
     datos.cargado = true;
+
+    datos.posicion = {
+        x: minimoX,
+        y: minimoY,
+        ancho: maximoX - minimoX + 1,
+        alto: maximoY - minimoY + 1
+    };
+
+    posicionarAnimal(datos);
+
 }
 
 
-// DETECTAR ESCONDITE TOCADO
+/* ==========================================
+   POSICIONAR ANIMAL BAJO SU ESCONDITE
+========================================== */
+
+function posicionarAnimal(datos) {
+
+    if (!datos.posicion) return;
+
+    const posicion = datos.posicion;
+
+    const anchoMapa = datos.canvas.width;
+    const altoMapa = datos.canvas.height;
+
+    // Centro horizontal del escondite
+
+    const centroX =
+        posicion.x + posicion.ancho / 2;
+
+    // Borde inferior del escondite
+
+    const bordeInferior =
+        posicion.y + posicion.alto;
+
+    // Tamaño del animal: 65% del ancho del escondite
+
+    const anchoAnimal =
+        posicion.ancho * 0.65;
+
+    const altoAnimal =
+        anchoAnimal *
+        datos.animal.naturalHeight /
+        datos.animal.naturalWidth;
+
+    // Centrar el animal debajo del escondite
+
+    const izquierda =
+        centroX - anchoAnimal / 2;
+
+    const arriba =
+        bordeInferior + altoMapa * 0.005;
+
+    datos.animal.style.left =
+        (izquierda / anchoMapa * 100) + "%";
+
+    datos.animal.style.top =
+        (arriba / altoMapa * 100) + "%";
+
+    datos.animal.style.width =
+        (anchoAnimal / anchoMapa * 100) + "%";
+
+    datos.animal.style.height =
+        (altoAnimal / altoMapa * 100) + "%";
+
+}
+
+
+/* ==========================================
+   DETECTAR ESCONDITE TOCADO
+========================================== */
 
 function detectarEscondite(event) {
 
@@ -930,7 +1051,9 @@ function detectarEscondite(event) {
 }
 
 
-// ABRIR ESCONDITE
+/* ==========================================
+   ABRIR ESCONDITE
+========================================== */
 
 function abrirEscondite(datos) {
 
@@ -939,6 +1062,8 @@ function abrirEscondite(datos) {
     datos.abierto = true;
 
     datos.grupo.classList.add("abierto");
+
+    datos.animal.style.display = "block";
 
     datos.animal.classList.add("descubierto");
 
@@ -949,7 +1074,9 @@ function abrirEscondite(datos) {
 }
 
 
-// MENSAJES
+/* ==========================================
+   MENSAJES
+========================================== */
 
 function mostrarMensajeMagico(mensaje) {
 
@@ -964,7 +1091,9 @@ function mostrarMensajeMagico(mensaje) {
 }
 
 
-// COMENZAR ARRASTRE
+/* ==========================================
+   COMENZAR ARRASTRE
+========================================== */
 
 function comenzarArrastre(event, datos) {
 
@@ -1003,10 +1132,13 @@ function comenzarArrastre(event, datos) {
     document.addEventListener("pointercancel", terminarArrastre);
 
     moverAnimal(event);
+
 }
 
 
-// MOVER ANIMAL
+/* ==========================================
+   MOVER ANIMAL
+========================================== */
 
 function moverAnimal(event) {
 
@@ -1023,7 +1155,9 @@ function moverAnimal(event) {
 }
 
 
-// TERMINAR ARRASTRE
+/* ==========================================
+   TERMINAR ARRASTRE
+========================================== */
 
 function terminarArrastre(event) {
 
@@ -1039,9 +1173,13 @@ function terminarArrastre(event) {
     const maleta = document.getElementById("maletaMagica");
 
     if (!maleta) {
+
         devolverAnimal(animal);
+
         animalArrastrado = null;
+
         return;
+
     }
 
     const rect = maleta.getBoundingClientRect();
@@ -1053,22 +1191,29 @@ function terminarArrastre(event) {
         event.clientY <= rect.bottom;
 
     if (dentro) {
+
         capturarCriatura(datos);
+
     } else {
+
         devolverAnimal(animal);
+
     }
 
     animalArrastrado = null;
+
 }
 
 
-// DEVOLVER ANIMAL
+/* ==========================================
+   DEVOLVER ANIMAL
+========================================== */
 
 function devolverAnimal(animal) {
 
     animal.classList.remove("arrastrando");
 
-    animal.style.position = "";
+    animal.style.position = "absolute";
     animal.style.left = "";
     animal.style.top = "";
     animal.style.width = "";
@@ -1076,10 +1221,20 @@ function devolverAnimal(animal) {
     animal.style.margin = "";
     animal.style.zIndex = "";
 
+    const datos = esconditesMagicos.find(function(elemento) {
+        return elemento.animal === animal;
+    });
+
+    if (datos) {
+        posicionarAnimal(datos);
+    }
+
 }
 
 
-// CAPTURAR CRIATURA
+/* ==========================================
+   CAPTURAR CRIATURA
+========================================== */
 
 function capturarCriatura(datos) {
 
@@ -1126,7 +1281,9 @@ function capturarCriatura(datos) {
 }
 
 
-// CONTADOR
+/* ==========================================
+   CONTADOR
+========================================== */
 
 function actualizarContadorMagico() {
 
@@ -1141,7 +1298,9 @@ function actualizarContadorMagico() {
 }
 
 
-// ACTUALIZAR ÁLBUM
+/* ==========================================
+   ACTUALIZAR ÁLBUM
+========================================== */
 
 function actualizarAlbumMagico() {
 
@@ -1195,7 +1354,9 @@ function actualizarAlbumMagico() {
 }
 
 
-// REINICIAR EXPEDICIÓN
+/* ==========================================
+   REINICIAR EXPEDICIÓN
+========================================== */
 
 function reiniciarMagizoologos() {
 
@@ -1224,7 +1385,9 @@ function reiniciarMagizoologos() {
 }
 
 
-// INICIAR AL ABRIR LA PÁGINA
+/* ==========================================
+   INICIAR AL ABRIR LA PÁGINA
+========================================== */
 
 document.addEventListener(
     "DOMContentLoaded",
