@@ -587,7 +587,7 @@ function volverAlInicio() {
 
 const MAGICO = {
     carpetaAnimales: "imagenes/animales/",
-    carpetaEscondites: "imagenes/magizoologos/escondites/",
+    carpetaEscondites: "imagenes/escondites/",
     mapa: "imagenes/magizoologos/mapa-base.webp",
     total: 16,
     almacenamiento: "coleccionMagizoologos"
