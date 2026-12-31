@@ -1025,7 +1025,7 @@ function posicionarAnimal(datos) {
     const izquierda =
         centroX - anchoAnimal / 2;
 
-   const ajusteVertical = altoMapa * 0.040;
+   const ajusteVertical = altoMapa * 0.100;
 
 const arriba =
     bordeInferior + separacion - ajusteVertical;
@@ -1139,7 +1139,7 @@ function abrirEscondite(datos) {
 
         datos.animal.classList.add("descubierto");
 
-    }, 200);
+    }, 100);
 
 }
 
