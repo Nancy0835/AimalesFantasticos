@@ -752,49 +752,203 @@ footer {
     -webkit-user-drag: none;
 }
 
-/* ANIMACION AL DESCUBRIR */
+
+/* =====================================
+   MAGIZOOLOGOS - DESCUBRIMIENTO MAGICO
+===================================== */
+
+/* ESCONDITES */
+
+#mapaMagico .capa-escondite {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: auto;
+    transform-origin: center center;
+    transition:
+        transform 1.1s cubic-bezier(.2,.8,.3,1),
+        opacity 1.1s ease,
+        filter 1.1s ease;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* ZOOM Y DESVANECIMIENTO */
 
 #mapaMagico .grupo-escondite.abierto .capa-escondite {
-    transform: translateY(-65%);
+
+    transform: scale(1.10);
+
     opacity: 0;
+
+    filter:
+        brightness(2.2)
+        drop-shadow(0 0 18px #ffe49a);
+
     pointer-events: none;
+
+}
+
+/* BRILLO MAGICO */
+
+#mapaMagico .grupo-escondite::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: var(--brillo-x, 50%);
+    top: var(--brillo-y, 50%);
+
+    width: 35%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(255,255,220,.95) 0%,
+        rgba(255,215,100,.65) 20%,
+        rgba(255,190,60,.25) 45%,
+        transparent 75%
+    );
+
+    transform: translate(-50%, -50%) scale(.2);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: 4;
+
+}
+
+#mapaMagico .grupo-escondite.abierto::after {
+
+    animation: brilloMagico 1.1s ease-out forwards;
+
+}
+
+@keyframes brilloMagico {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.2);
+    }
+
+    35% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    70% {
+        opacity: .8;
+        transform: translate(-50%, -50%) scale(1.5);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.9);
+    }
+
 }
 
 /* ANIMALES OCULTOS */
 
 #mapaMagico .animal-magico {
+
     position: absolute;
+
     height: auto;
+
     object-fit: contain;
+
     opacity: 0;
+
     visibility: hidden;
+
     z-index: 2;
+
     cursor: grab;
+
     pointer-events: none;
+
     user-select: none;
+
     -webkit-user-drag: none;
+
     touch-action: none;
-    transition: opacity .4s ease;
+
+    transform: scale(.85);
+
 }
 
 /* ANIMALES DESCUBIERTOS */
 
 #mapaMagico .animal-magico.descubierto {
+
     opacity: 1;
+
     visibility: visible;
+
     pointer-events: auto;
+
+    animation: criaturaRevelada .8s ease-out both;
+
+    filter:
+        drop-shadow(0 0 8px rgba(255,218,130,.85));
+
+}
+
+@keyframes criaturaRevelada {
+
+    0% {
+        opacity: 0;
+        transform: scale(.75);
+        filter: brightness(2) drop-shadow(0 0 22px gold);
+    }
+
+    65% {
+        opacity: 1;
+        transform: scale(1.12);
+        filter: brightness(1.3) drop-shadow(0 0 16px gold);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: drop-shadow(0 0 8px rgba(255,218,130,.85));
+    }
+
 }
 
 /* ANIMAL DURANTE EL ARRASTRE */
 
 #mapaMagico .animal-magico.arrastrando {
+
     position: fixed !important;
+
     opacity: 1 !important;
+
     visibility: visible !important;
+
     pointer-events: none !important;
+
     z-index: 10005 !important;
+
     cursor: grabbing;
+
     transition: none !important;
+
+    animation: none !important;
+
+    transform: none !important;
+
+    filter: drop-shadow(0 0 12px gold);
+
 }
 
 /* =====================================
