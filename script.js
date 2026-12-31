@@ -854,8 +854,9 @@ function crearCapasEscondites(
 }
 
 
+
 /* ==========================================
-   DETECTAR ÁREA VISIBLE DEL ESCONDITE
+   DETECTAR POSICION EXACTA DEL ESCONDITE
 ========================================== */
 
 function prepararDeteccion(datos) {
@@ -913,13 +914,8 @@ function prepararDeteccion(datos) {
     }
 
     if (!encontrados) {
-
-        console.error(
-            "El escondite " + datos.id + " está completamente transparente."
-        );
-
+        console.error("Escondite vacío: " + datos.id);
         return;
-
     }
 
     datos.canvas = canvas;
@@ -933,25 +929,52 @@ function prepararDeteccion(datos) {
         alto: maximoY - minimoY + 1
     };
 
+    const centroX =
+        minimoX + datos.posicion.ancho / 2;
+
+    const centroY =
+        minimoY + datos.posicion.alto / 2;
+
+    datos.imagen.style.transformOrigin =
+        (centroX / canvas.width * 100) + "% " +
+        (centroY / canvas.height * 100) + "%";
+
+    datos.grupo.style.setProperty(
+        "--brillo-x",
+        (centroX / canvas.width * 100) + "%"
+    );
+
+    datos.grupo.style.setProperty(
+        "--brillo-y",
+        (centroY / canvas.height * 100) + "%"
+    );
+
     posicionarAnimal(datos);
 
 }
 
 
 /* ==========================================
-   POSICIONAR ANIMAL BAJO SU ESCONDITE
+   POSICIONAR CADA ANIMAL BAJO SU ESCONDITE
 ========================================== */
 
 function posicionarAnimal(datos) {
 
     if (!datos.posicion) return;
 
+    if (
+        !datos.animal.naturalWidth ||
+        !datos.animal.naturalHeight
+    ) {
+        return;
+    }
+
     const posicion = datos.posicion;
 
     const anchoMapa = datos.canvas.width;
     const altoMapa = datos.canvas.height;
 
-    // Centro horizontal del escondite
+    // Centro exacto del escondite
 
     const centroX =
         posicion.x + posicion.ancho / 2;
@@ -961,23 +984,51 @@ function posicionarAnimal(datos) {
     const bordeInferior =
         posicion.y + posicion.alto;
 
-    // Tamaño del animal: 65% del ancho del escondite
+    // Separación entre escondite y animal
 
-    const anchoAnimal =
-        posicion.ancho * 0.65;
+    const separacion = altoMapa * 0.008;
 
-    const altoAnimal =
-        anchoAnimal *
+    // Espacio disponible debajo del escondite
+
+    const espacioDisponible =
+        altoMapa - bordeInferior - separacion;
+
+    if (espacioDisponible <= 0) {
+        console.warn(
+            "No hay espacio debajo del escondite " + datos.id
+        );
+        return;
+    }
+
+    // Tamaño un 10% mayor que el cálculo anterior
+
+    let anchoAnimal = posicion.ancho * 0.715;
+
+    const proporcion =
         datos.animal.naturalHeight /
         datos.animal.naturalWidth;
 
-    // Centrar el animal debajo del escondite
+    let altoAnimal = anchoAnimal * proporcion;
+
+    // Evitar que el animal salga del mapa
+
+    if (altoAnimal > espacioDisponible) {
+
+        altoAnimal = espacioDisponible;
+
+        anchoAnimal = altoAnimal / proporcion;
+
+    }
+
+    // Centrar horizontalmente
 
     const izquierda =
         centroX - anchoAnimal / 2;
 
     const arriba =
-        bordeInferior + altoMapa * 0.005;
+        bordeInferior + separacion;
+
+    datos.animal.style.position = "absolute";
 
     datos.animal.style.left =
         (izquierda / anchoMapa * 100) + "%";
@@ -991,8 +1042,9 @@ function posicionarAnimal(datos) {
     datos.animal.style.height =
         (altoAnimal / altoMapa * 100) + "%";
 
-}
+    datos.animal.style.objectFit = "contain";
 
+}
 
 /* ==========================================
    DETECTAR ESCONDITE TOCADO
