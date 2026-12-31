@@ -1023,9 +1023,9 @@ function posicionarAnimal(datos) {
     // Centrar horizontalmente
 
     const izquierda =
-        centroX - anchoAnimal / 1;
+        centroX - anchoAnimal / 2;
 
-   const ajusteVertical = altoMapa * 0.010;
+   const ajusteVertical = altoMapa * 0.015;
 
 const arriba =
     bordeInferior + separacion - ajusteVertical;
