@@ -1107,21 +1107,113 @@ function detectarEscondite(event) {
    ABRIR ESCONDITE
 ========================================== */
 
+/* ==========================================
+   DESCUBRIMIENTO MAGICO
+========================================== */
+
 function abrirEscondite(datos) {
 
     if (datos.abierto) return;
 
     datos.abierto = true;
 
+    // Activar animación del escondite
+
     datos.grupo.classList.add("abierto");
 
-    datos.animal.style.display = "block";
+    // Sonido mágico
 
-    datos.animal.classList.add("descubierto");
+    reproducirSonidoMagico();
 
     mostrarMensajeMagico(
         "¡Has descubierto una criatura fantástica!"
     );
+
+    // Revelar animal al terminar la animación
+
+    setTimeout(function() {
+
+        datos.animal.style.display = "block";
+
+        datos.animal.classList.add("descubierto");
+
+    }, 1100);
+
+}
+
+
+/* ==========================================
+   SONIDO MAGICO
+========================================== */
+
+function reproducirSonidoMagico() {
+
+    try {
+
+        const AudioContextMagico =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+        if (!AudioContextMagico) return;
+
+        const audio = new AudioContextMagico();
+
+        function crearNota(frecuencia, inicio, duracion, volumen) {
+
+            const oscilador = audio.createOscillator();
+
+            const ganancia = audio.createGain();
+
+            oscilador.type = "sine";
+
+            oscilador.frequency.setValueAtTime(
+                frecuencia,
+                audio.currentTime + inicio
+            );
+
+            ganancia.gain.setValueAtTime(
+                0,
+                audio.currentTime + inicio
+            );
+
+            ganancia.gain.linearRampToValueAtTime(
+                volumen,
+                audio.currentTime + inicio + 0.05
+            );
+
+            ganancia.gain.exponentialRampToValueAtTime(
+                0.001,
+                audio.currentTime + inicio + duracion
+            );
+
+            oscilador.connect(ganancia);
+
+            ganancia.connect(audio.destination);
+
+            oscilador.start(audio.currentTime + inicio);
+
+            oscilador.stop(
+                audio.currentTime + inicio + duracion
+            );
+
+        }
+
+        crearNota(523.25, 0, 0.8, 0.12);
+        crearNota(659.25, 0.15, 0.9, 0.10);
+        crearNota(783.99, 0.30, 1.1, 0.08);
+        crearNota(1046.50, 0.45, 1.2, 0.06);
+
+        setTimeout(function() {
+
+            audio.close();
+
+        }, 2200);
+
+    } catch (error) {
+
+        console.log("El sonido mágico no está disponible.");
+
+    }
 
 }
 
