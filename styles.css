@@ -1000,10 +1000,10 @@ footer {
     margin-top: 4px;
 }
 
-/* CRECIMIENTO GRADUAL DE LA MALETA */
+
+/* CRECIMIENTO PROGRESIVO DE LA MALETA */
 
 #magizoologos .maleta-magica {
-
     transform:
         perspective(300px)
         scaleX(var(--escala-x, 1))
@@ -1014,7 +1014,28 @@ footer {
     transition:
         transform .7s cubic-bezier(.2,.8,.3,1),
         box-shadow .5s ease;
+}
 
+/* BRILLO AL RECIBIR UNA CRIATURA */
+
+#magizoologos .maleta-magica.recibiendo {
+    box-shadow:
+        0 0 15px #e8bd62,
+        0 0 30px rgba(232,189,98,.65);
+}
+
+/* NOMBRE DE LA ÚLTIMA CRIATURA */
+
+#magizoologos .mensaje-maleta {
+    font-size: 11px;
+    font-weight: bold;
+    color: #f3d58b;
+    min-height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 3px;
 }
 
 /* EFECTO AL RECIBIR UNA CRIATURA */
