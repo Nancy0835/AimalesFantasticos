@@ -669,6 +669,7 @@ footer {
    NUEVA SECCION
 ===================================== */
 
+
 /* INSTRUCCIONES */
 
 #magizoologos .instrucciones-magizo {
@@ -692,7 +693,16 @@ footer {
     overflow: hidden;
     user-select: none;
     -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
     touch-action: pan-y;
+}
+
+#mapaMagico *,
+#mapaMagico *:active,
+#mapaMagico *:focus {
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
 }
 
 /* IMAGEN DEL MAPA */
@@ -706,7 +716,7 @@ footer {
     -webkit-user-drag: none;
 }
 
-/* CAPAS SUPERPUESTAS */
+/* CAPAS */
 
 #mapaMagico .capa-animales,
 #mapaMagico .capa-escondites {
@@ -726,7 +736,7 @@ footer {
     pointer-events: auto;
 }
 
-/* GRUPOS DE ESCONDITES */
+/* GRUPOS */
 
 #mapaMagico .grupo-escondite {
     position: absolute;
@@ -735,27 +745,6 @@ footer {
     height: 100%;
     pointer-events: auto;
 }
-
-/* IMAGENES DE LOS ESCONDITES */
-
-#mapaMagico .capa-escondite {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: fill;
-    pointer-events: auto;
-    transform-origin: center center;
-    transition: transform .8s ease, opacity .8s ease;
-    user-select: none;
-    -webkit-user-drag: none;
-}
-
-
-/* =====================================
-   MAGIZOOLOGOS - DESCUBRIMIENTO MAGICO
-===================================== */
 
 /* ESCONDITES */
 
@@ -768,20 +757,20 @@ footer {
     object-fit: fill;
     pointer-events: auto;
     transform-origin: center center;
+
     transition:
         transform 1.1s cubic-bezier(.2,.8,.3,1),
         opacity 1.1s ease,
         filter 1.1s ease;
+
     user-select: none;
     -webkit-user-drag: none;
 }
 
-/* ZOOM Y DESVANECIMIENTO */
+/* APERTURA */
 
 #mapaMagico .grupo-escondite.abierto .capa-escondite {
-
     transform: scale(1.10);
-
     opacity: 0;
 
     filter:
@@ -789,15 +778,12 @@ footer {
         drop-shadow(0 0 18px #ffe49a);
 
     pointer-events: none;
-
 }
 
 /* BRILLO MAGICO */
 
 #mapaMagico .grupo-escondite::after {
-
     content: "";
-
     position: absolute;
 
     left: var(--brillo-x, 50%);
@@ -817,19 +803,13 @@ footer {
     );
 
     transform: translate(-50%, -50%) scale(.2);
-
     opacity: 0;
-
     pointer-events: none;
-
     z-index: 4;
-
 }
 
 #mapaMagico .grupo-escondite.abierto::after {
-
     animation: brilloMagico 1.1s ease-out forwards;
-
 }
 
 @keyframes brilloMagico {
@@ -853,54 +833,37 @@ footer {
         opacity: 0;
         transform: translate(-50%, -50%) scale(1.9);
     }
-
 }
 
 /* ANIMALES OCULTOS */
 
 #mapaMagico .animal-magico {
-
     position: absolute;
-
     height: auto;
-
     object-fit: contain;
-
     opacity: 0;
-
     visibility: hidden;
-
     z-index: 2;
-
     cursor: grab;
-
     pointer-events: none;
-
     user-select: none;
-
     -webkit-user-drag: none;
-
     touch-action: none;
-
     transform: scale(.85);
-
 }
 
 /* ANIMALES DESCUBIERTOS */
 
 #mapaMagico .animal-magico.descubierto {
-
     opacity: 1;
-
     visibility: visible;
-
     pointer-events: auto;
 
     animation: criaturaRevelada .8s ease-out both;
 
-    filter:
-        drop-shadow(0 0 8px rgba(255,218,130,.85));
-
+    filter: drop-shadow(
+        0 0 8px rgba(255,218,130,.85)
+    );
 }
 
 @keyframes criaturaRevelada {
@@ -922,88 +885,56 @@ footer {
         transform: scale(1);
         filter: drop-shadow(0 0 8px rgba(255,218,130,.85));
     }
-
 }
 
-/* ANIMAL DURANTE EL ARRASTRE */
+/* ANIMAL DURANTE ARRASTRE */
 
 #mapaMagico .animal-magico.arrastrando {
-
     position: fixed !important;
-
     opacity: 1 !important;
-
     visibility: visible !important;
-
     pointer-events: none !important;
-
     z-index: 10005 !important;
-
     cursor: grabbing;
-
     transition: none !important;
-
     animation: none !important;
-
     transform: none !important;
-
     filter: drop-shadow(0 0 12px gold);
-
 }
 
 /* =====================================
-   MALETA MAGICA
+   CONTENEDOR DE MALETA
 ===================================== */
 
-#magizoologos .maleta-magica {
+#magizoologos .contenedor-maleta {
     position: fixed;
     z-index: 10000;
     right: 18px;
     bottom: 18px;
     width: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    pointer-events: none;
+}
+
+/* MALETA */
+
+#magizoologos .maleta-magica {
+    position: relative;
+    width: 100%;
     padding: 7px;
+
     border: 2px solid #c69a51;
     border-radius: 14px;
+
     background: rgba(31,35,29,.96);
     color: white;
     text-align: center;
+
     box-shadow: 0 4px 18px rgba(0,0,0,.4);
-    transition: transform .3s ease;
-}
 
-#magizoologos .maleta-magica img {
-    display: block;
-    width: 100%;
-    height: auto;
-    pointer-events: none;
-    -webkit-user-drag: none;
-}
-
-#magizoologos .contador-maleta {
-    position: absolute;
-    top: -10px;
-    right: -10px;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: #b58b42;
-    border: 2px solid white;
-    color: white;
-    font-weight: bold;
-}
-
-#magizoologos .mensaje-maleta {
-    font-size: 10px;
-    margin-top: 4px;
-}
-
-
-/* CRECIMIENTO PROGRESIVO DE LA MALETA */
-
-#magizoologos .maleta-magica {
     transform:
         perspective(300px)
         scaleX(var(--escala-x, 1))
@@ -1016,7 +947,63 @@ footer {
         box-shadow .5s ease;
 }
 
-/* BRILLO AL RECIBIR UNA CRIATURA */
+#magizoologos .maleta-magica img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+/* CONTADOR */
+
+#magizoologos .contador-maleta {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #b58b42;
+    border: 2px solid white;
+
+    color: white;
+    font-weight: bold;
+}
+
+/* NOMBRE DE LA CRIATURA
+   AHORA QUEDA DEBAJO DE LA MALETA */
+
+#magizoologos .mensaje-maleta {
+    position: relative;
+    width: 100%;
+
+    min-height: 27px;
+    padding: 5px 3px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    border-radius: 7px;
+    background: rgba(31,35,29,.96);
+
+    color: #f3d58b;
+    font-size: 11px;
+    font-weight: bold;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,.35);
+}
+
+/* BRILLO AL RECIBIR CRIATURA */
 
 #magizoologos .maleta-magica.recibiendo {
     box-shadow:
@@ -1024,66 +1011,14 @@ footer {
         0 0 30px rgba(232,189,98,.65);
 }
 
-/* NOMBRE DE LA ÚLTIMA CRIATURA */
+/* OCULTAR FUERA DE LA PESTAÑA */
 
-#magizoologos .mensaje-maleta {
-    font-size: 11px;
-    font-weight: bold;
-    color: #f3d58b;
-    min-height: 25px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 3px;
-}
-
-/* EFECTO AL RECIBIR UNA CRIATURA */
-
-#magizoologos .maleta-magica.recibiendo {
-
-    box-shadow:
-        0 0 15px #e8bd62,
-        0 0 30px rgba(232,189,98,.65);
-
-}
-
-/* NOMBRE DE LA ULTIMA CRIATURA */
-
-#magizoologos .mensaje-maleta {
-
-    font-size: 11px;
-
-    font-weight: bold;
-
-    color: #f3d58b;
-
-    min-height: 25px;
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    text-align: center;
-
-    padding: 3px;
-
-    transition: opacity .3s ease;
-
-}
-
-/* OCULTAR MALETA FUERA DE SU PESTAÑA */
-
-.pestana:not(.activa) .maleta-magica {
+.pestana:not(.activa) .contenedor-maleta {
     display: none;
 }
 
-
-
 /* =====================================
-   MAGIZOOLOGOS - CELULARES
+   CELULARES
 ===================================== */
 
 @media (max-width: 600px) {
@@ -1100,11 +1035,20 @@ footer {
         padding: 0 5px;
     }
 
-    #magizoologos .maleta-magica {
+    #magizoologos .contenedor-maleta {
         width: 88px;
         right: 8px;
         bottom: 10px;
+        gap: 4px;
+    }
+
+    #magizoologos .maleta-magica {
         padding: 5px;
+    }
+
+    #magizoologos .mensaje-maleta {
+        font-size: 10px;
+        min-height: 25px;
     }
 
     #magizoologos .album-magico {
