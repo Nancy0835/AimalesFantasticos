@@ -706,7 +706,6 @@ footer {
 }
 
 /* IMAGEN DEL MAPA */
-
 #mapaMagico .imagen-mapa {
     display: block;
     width: 100%;
@@ -717,7 +716,6 @@ footer {
 }
 
 /* CAPAS */
-
 #mapaMagico .capa-animales,
 #mapaMagico .capa-escondites {
     position: absolute;
