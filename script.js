@@ -118,7 +118,6 @@ if (movil) {
 
     imagenMascara.src = nuevaFuente;
 
-
     /* EVENTOS DEL MOUSE Y TACTILES */
 
     if (!canvasJuego.dataset.eventosListos) {
@@ -153,7 +152,6 @@ if (movil) {
     }
 
 }
-
 
 /* ==========================================
    DIBUJAR MASCARA
@@ -1136,7 +1134,7 @@ function posicionarAnimal(datos) {
     // Aumentar 0.030 para subir más el animal.
     // Disminuirlo para bajarlo.
 
-    const ajusteVertical = altoMapa * 0.030;
+    const ajusteVertical = altoMapa * 0.035;
 
     const arriba =
         bordeInferior + separacion - ajusteVertical;
@@ -1233,19 +1231,11 @@ function detectarEscondite(event) {
    OBTENER NÚMERO DEL ANIMAL
 ========================================== */
 
-// Por ahora cada escondite corresponde al PNG del mismo número.
-// Escondite 1 = animal 1.png, escondite 2 = animal 2.png, etc.
-
 function obtenerNumeroAnimal(idEscondite) {
 
     return idEscondite;
 
 }
-
-
-/* ==========================================
-   OBTENER NOMBRE DEL ANIMAL
-========================================== */
 
 
 /* ==========================================
@@ -1349,8 +1339,7 @@ function capturarCriatura(datos) {
 
     }
 
-    // Actualizar contador, nombre y álbum.
-
+ 
 /* ==========================================
    CONTADOR Y CRECIMIENTO DE LA MALETA
 ========================================== */
