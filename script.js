@@ -1247,14 +1247,33 @@ function obtenerNumeroAnimal(idEscondite) {
    OBTENER NOMBRE DEL ANIMAL
 ========================================== */
 
+
+/* ==========================================
+   OBTENER NOMBRE DEL ANIMAL
+========================================== */
+
 function obtenerNombreAnimal(idEscondite) {
 
     const numeroAnimal = obtenerNumeroAnimal(idEscondite);
 
-    return MAGICO.nombresAnimales[numeroAnimal] ||
-        "Criatura Nº " + numeroAnimal;
+    const nombre = MAGICO.nombresAnimales[numeroAnimal];
+
+    // Mientras no tenga nombre real,
+    // mostrar el número correspondiente al PNG.
+
+    if (
+        !nombre ||
+        nombre.indexOf("Nombre pendiente") === 0
+    ) {
+
+        return "Criatura Nº " + numeroAnimal;
+
+    }
+
+    return nombre;
 
 }
+
 
 
 /* ==========================================
@@ -1332,11 +1351,6 @@ function capturarCriatura(datos) {
 
     // Actualizar contador, nombre y álbum.
 
-    actualizarAlbumMagico();
-
-}
-
-
 /* ==========================================
    CONTADOR Y CRECIMIENTO DE LA MALETA
 ========================================== */
@@ -1347,7 +1361,9 @@ function actualizarContadorMagico() {
         "cantidadCapturados"
     );
 
-    const maleta = document.getElementById("maletaMagica");
+    const maleta = document.getElementById(
+        "maletaMagica"
+    );
 
     const nombre = document.getElementById(
         "nombreUltimaCriatura"
@@ -1355,15 +1371,17 @@ function actualizarContadorMagico() {
 
     const cantidad = criaturasCapturadas.length;
 
+    // ACTUALIZAR CONTADOR
+
     if (contador) {
 
         contador.textContent = cantidad;
 
     }
 
-    if (maleta) {
+    // CRECIMIENTO PROGRESIVO DE LA MALETA
 
-        // Crecimiento gradual y progresivo.
+    if (maleta) {
 
         const crecimientoX = 1 + (cantidad * 0.012);
         const crecimientoY = 1 + (cantidad * 0.009);
@@ -1380,6 +1398,8 @@ function actualizarContadorMagico() {
 
     }
 
+    // MOSTRAR LA ÚLTIMA CRIATURA CAPTURADA
+
     if (nombre && cantidad > 0) {
 
         const ultimoId =
@@ -1390,80 +1410,16 @@ function actualizarContadorMagico() {
 
     }
 
+    // ESTADO INICIAL
+
     if (nombre && cantidad === 0) {
 
-        nombre.textContent = "Esperando criaturas...";
+        nombre.textContent =
+            "Esperando criaturas...";
 
     }
 
 }
-
-
-/* ==========================================
-   ACTUALIZAR ÁLBUM MÁGICO
-========================================== */
-
-function actualizarAlbumMagico() {
-
-    const album = document.getElementById("albumMagico");
-
-    actualizarContadorMagico();
-
-    if (!album) return;
-
-    album.innerHTML = "";
-
-    if (criaturasCapturadas.length === 0) {
-
-        mostrarMensajeMagico(
-            "Todavía no descubriste ninguna criatura."
-        );
-
-        return;
-
-    }
-
-    mostrarMensajeMagico(
-        "¡Has descubierto " +
-        criaturasCapturadas.length +
-        " de " +
-        MAGICO.total +
-        " criaturas!"
-    );
-
-    criaturasCapturadas.forEach(function(id) {
-
-        const numeroAnimal = obtenerNumeroAnimal(id);
-
-        const nombreAnimal = obtenerNombreAnimal(id);
-
-        const tarjeta = document.createElement("div");
-
-        tarjeta.className = "tarjeta-criatura";
-
-        const imagen = document.createElement("img");
-
-        imagen.src =
-            MAGICO.carpetaAnimales +
-            numeroAnimal +
-            ".png";
-
-        imagen.alt = nombreAnimal;
-        imagen.draggable = false;
-
-        const nombre = document.createElement("p");
-
-        nombre.textContent = nombreAnimal;
-
-        tarjeta.appendChild(imagen);
-        tarjeta.appendChild(nombre);
-
-        album.appendChild(tarjeta);
-
-    });
-
-}
-
 
 /* ==========================================
    SONIDO MÁGICO
