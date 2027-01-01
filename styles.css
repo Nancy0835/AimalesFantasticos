@@ -1000,9 +1000,57 @@ footer {
     margin-top: 4px;
 }
 
+/* CRECIMIENTO GRADUAL DE LA MALETA */
+
+#magizoologos .maleta-magica {
+
+    transform:
+        perspective(300px)
+        scaleX(var(--escala-x, 1))
+        scaleY(var(--escala-y, 1));
+
+    transform-origin: center bottom;
+
+    transition:
+        transform .7s cubic-bezier(.2,.8,.3,1),
+        box-shadow .5s ease;
+
+}
+
+/* EFECTO AL RECIBIR UNA CRIATURA */
+
 #magizoologos .maleta-magica.recibiendo {
-    transform: scale(1.15) rotate(-5deg);
-    box-shadow: 0 0 25px #e8bd62;
+
+    box-shadow:
+        0 0 15px #e8bd62,
+        0 0 30px rgba(232,189,98,.65);
+
+}
+
+/* NOMBRE DE LA ULTIMA CRIATURA */
+
+#magizoologos .mensaje-maleta {
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    color: #f3d58b;
+
+    min-height: 25px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 3px;
+
+    transition: opacity .3s ease;
+
 }
 
 /* OCULTAR MALETA FUERA DE SU PESTAÑA */
@@ -1011,44 +1059,7 @@ footer {
     display: none;
 }
 
-/* =====================================
-   COLECCION Y ALBUM MAGICO
-===================================== */
 
-#magizoologos .coleccion-magizoologos {
-    max-width: 900px;
-    margin: 35px auto;
-    padding: 20px;
-    background: rgba(120,94,55,.10);
-    border-radius: 15px;
-    text-align: center;
-}
-
-#magizoologos .album-magico {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    gap: 12px;
-    margin: 20px auto;
-}
-
-#magizoologos .tarjeta-criatura {
-    padding: 8px;
-    border-radius: 10px;
-    background: rgba(255,255,255,.8);
-    box-shadow: 0 2px 8px rgba(0,0,0,.15);
-}
-
-#magizoologos .tarjeta-criatura img {
-    width: 100%;
-    height: 100px;
-    object-fit: contain;
-}
-
-#magizoologos .tarjeta-criatura p {
-    margin: 5px 0;
-    font-size: 13px;
-    font-weight: bold;
-}
 
 /* =====================================
    MAGIZOOLOGOS - CELULARES
