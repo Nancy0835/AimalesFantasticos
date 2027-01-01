@@ -1088,6 +1088,234 @@ function detectarEscondite(event) {
 ========================================== */
 
 /* ==========================================
+   OBTENER NUMERO DEL ANIMAL
+========================================== */
+
+function obtenerNumeroAnimal(idEscondite) {
+
+    return MAGICO.correspondencia[idEscondite - 1];
+
+}
+
+
+/* ==========================================
+   OBTENER NOMBRE DEL ANIMAL
+========================================== */
+
+function obtenerNombreAnimal(idEscondite) {
+
+    const numeroAnimal = obtenerNumeroAnimal(idEscondite);
+
+    return MAGICO.nombresAnimales[numeroAnimal] ||
+        "Criatura Nº " + numeroAnimal;
+
+}
+
+
+/* ==========================================
+   ABRIR ESCONDITE
+========================================== */
+
+function abrirEscondite(datos) {
+
+    if (datos.abierto) return;
+
+    datos.abierto = true;
+
+    datos.grupo.classList.add("abierto");
+
+    reproducirSonidoMagico();
+
+    mostrarMensajeMagico(
+        "¡Has descubierto una criatura fantástica!"
+    );
+
+    setTimeout(function() {
+
+        datos.animal.style.display = "block";
+
+        datos.animal.classList.add("descubierto");
+
+        // Captura automática
+
+        capturarCriatura(datos);
+
+    }, 100);
+
+}
+
+
+/* ==========================================
+   CAPTURAR CRIATURA AUTOMATICAMENTE
+========================================== */
+
+function capturarCriatura(datos) {
+
+    const id = datos.id;
+
+    if (criaturasCapturadas.includes(id)) {
+        return;
+    }
+
+    // Registrar el escondite descubierto
+
+    criaturasCapturadas.push(id);
+
+    localStorage.setItem(
+        MAGICO.almacenamiento,
+        JSON.stringify(criaturasCapturadas)
+    );
+
+    // Animar la maleta
+
+    const maleta = document.getElementById("maletaMagica");
+
+    if (maleta) {
+
+        maleta.classList.remove("recibiendo");
+
+        void maleta.offsetWidth;
+
+        maleta.classList.add("recibiendo");
+
+        setTimeout(function() {
+
+            maleta.classList.remove("recibiendo");
+
+        }, 650);
+
+    }
+
+    // Actualizar contador, nombre y álbum
+
+    actualizarAlbumMagico();
+
+}
+
+
+/* ==========================================
+   CONTADOR Y CRECIMIENTO DE LA MALETA
+========================================== */
+
+function actualizarContadorMagico() {
+
+    const contador = document.getElementById(
+        "cantidadCapturados"
+    );
+
+    const maleta = document.getElementById("maletaMagica");
+
+    const nombre = document.getElementById(
+        "nombreUltimaCriatura"
+    );
+
+    const cantidad = criaturasCapturadas.length;
+
+    if (contador) {
+
+        contador.textContent = cantidad;
+
+    }
+
+    if (maleta) {
+
+        const crecimiento = 1 + (cantidad * 0.012);
+
+        maleta.style.setProperty(
+            "--escala-x",
+            crecimiento
+        );
+
+        maleta.style.setProperty(
+            "--escala-y",
+            1 + (cantidad * 0.009)
+        );
+
+    }
+
+    if (nombre && cantidad > 0) {
+
+        const ultimoId =
+            criaturasCapturadas[cantidad - 1];
+
+        nombre.textContent =
+            obtenerNombreAnimal(ultimoId);
+
+    }
+
+    if (nombre && cantidad === 0) {
+
+        nombre.textContent = "Esperando criaturas...";
+
+    }
+
+}
+
+
+/* ==========================================
+   ACTUALIZAR ALBUM MAGICO
+========================================== */
+
+function actualizarAlbumMagico() {
+
+    const album = document.getElementById("albumMagico");
+
+    if (!album) return;
+
+    album.innerHTML = "";
+
+    actualizarContadorMagico();
+
+    if (criaturasCapturadas.length === 0) {
+
+        mostrarMensajeMagico(
+            "Todavía no capturaste ninguna criatura."
+        );
+
+        return;
+
+    }
+
+    mostrarMensajeMagico(
+        "¡Has descubierto " +
+        criaturasCapturadas.length +
+        " de 16 criaturas!"
+    );
+
+    criaturasCapturadas.forEach(function(id) {
+
+        const numeroAnimal = obtenerNumeroAnimal(id);
+
+        const nombreAnimal = obtenerNombreAnimal(id);
+
+        const tarjeta = document.createElement("div");
+
+        tarjeta.className = "tarjeta-criatura";
+
+        const imagen = document.createElement("img");
+
+        imagen.src =
+            MAGICO.carpetaAnimales +
+            numeroAnimal +
+            ".png";
+
+        imagen.alt = nombreAnimal;
+
+        const nombre = document.createElement("p");
+
+        nombre.textContent = nombreAnimal;
+
+        tarjeta.appendChild(imagen);
+
+        tarjeta.appendChild(nombre);
+
+        album.appendChild(tarjeta);
+
+    });
+
+}
+
+/* ==========================================
    DESCUBRIMIENTO MAGICO
 ========================================== */
 
