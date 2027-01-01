@@ -831,29 +831,7 @@ function crearCapasEscondites(
 
         };
 
-        // ARRASTRAR ANIMAL
-
-        animal.addEventListener(
-            "pointerdown",
-            function(event) {
-
-                comenzarArrastre(event, datos);
-
-            }
-        );
-
-    }
-
-    capaEscondites.addEventListener(
-        "pointerdown",
-        detectarEscondite
-    );
-
-    actualizarAlbumMagico();
-
-}
-
-
+     
 
 /* ==========================================
    DETECTAR POSICION EXACTA DEL ESCONDITE
@@ -1236,270 +1214,27 @@ function mostrarMensajeMagico(mensaje) {
 
 }
 
-
-/* ==========================================
-   COMENZAR ARRASTRE
-========================================== */
-
-function comenzarArrastre(event, datos) {
-
-    if (!datos.abierto || animalArrastrado) {
-        return;
-    }
-
-    event.preventDefault();
-    event.stopPropagation();
-
-    const animal = datos.animal;
-
-    const rect = animal.getBoundingClientRect();
-
-    animalArrastrado = {
-        datos: datos,
-        animal: animal,
-        ancho: rect.width,
-        alto: rect.height,
-        offsetX: event.clientX - rect.left,
-        offsetY: event.clientY - rect.top
-    };
-
-    animal.classList.add("arrastrando");
-
-    animal.style.width = rect.width + "px";
-    animal.style.height = rect.height + "px";
-    animal.style.left = rect.left + "px";
-    animal.style.top = rect.top + "px";
-    animal.style.position = "fixed";
-    animal.style.margin = "0";
-    animal.style.zIndex = "10005";
-
-    document.addEventListener("pointermove", moverAnimal);
-    document.addEventListener("pointerup", terminarArrastre);
-    document.addEventListener("pointercancel", terminarArrastre);
-
-    moverAnimal(event);
-
-}
-
-
-/* ==========================================
-   MOVER ANIMAL
-========================================== */
-
-function moverAnimal(event) {
-
-    if (!animalArrastrado) return;
-
-    const animal = animalArrastrado.animal;
-
-    animal.style.left =
-        (event.clientX - animalArrastrado.offsetX) + "px";
-
-    animal.style.top =
-        (event.clientY - animalArrastrado.offsetY) + "px";
-
-}
-
-
-/* ==========================================
-   TERMINAR ARRASTRE
-========================================== */
-
-function terminarArrastre(event) {
-
-    if (!animalArrastrado) return;
-
-    document.removeEventListener("pointermove", moverAnimal);
-    document.removeEventListener("pointerup", terminarArrastre);
-    document.removeEventListener("pointercancel", terminarArrastre);
-
-    const datos = animalArrastrado.datos;
-    const animal = animalArrastrado.animal;
-
-    const maleta = document.getElementById("maletaMagica");
-
-    if (!maleta) {
-
-        devolverAnimal(animal);
-
-        animalArrastrado = null;
-
-        return;
-
-    }
-
-    const rect = maleta.getBoundingClientRect();
-
-    const dentro =
-        event.clientX >= rect.left &&
-        event.clientX <= rect.right &&
-        event.clientY >= rect.top &&
-        event.clientY <= rect.bottom;
-
-    if (dentro) {
-
-        capturarCriatura(datos);
-
-    } else {
-
-        devolverAnimal(animal);
-
-    }
-
-    animalArrastrado = null;
-
-}
-
-
-/* ==========================================
-   DEVOLVER ANIMAL
-========================================== */
-
-function devolverAnimal(animal) {
-
-    animal.classList.remove("arrastrando");
-
-    animal.style.position = "absolute";
-    animal.style.left = "";
-    animal.style.top = "";
-    animal.style.width = "";
-    animal.style.height = "";
-    animal.style.margin = "";
-    animal.style.zIndex = "";
-
-    const datos = esconditesMagicos.find(function(elemento) {
-        return elemento.animal === animal;
-    });
-
-    if (datos) {
-        posicionarAnimal(datos);
-    }
-
-}
-
-
-/* ==========================================
-   CAPTURAR CRIATURA
-========================================== */
-
-function capturarCriatura(datos) {
-
-    const id = datos.id;
-
-    if (criaturasCapturadas.includes(id)) {
-        return;
-    }
-
-    criaturasCapturadas.push(id);
-
-    localStorage.setItem(
-        MAGICO.almacenamiento,
-        JSON.stringify(criaturasCapturadas)
-    );
-
-    const maleta = document.getElementById("maletaMagica");
-
-    if (maleta) {
-        maleta.classList.add("recibiendo");
-    }
-
-    datos.grupo.classList.add("capturado");
-
-    datos.animal.classList.remove("arrastrando");
-
-    mostrarMensajeMagico(
-        "¡Criatura capturada! Se agregó a tu colección."
-    );
-
-    setTimeout(function() {
-
-        if (maleta) {
-            maleta.classList.remove("recibiendo");
-        }
-
-        datos.grupo.remove();
-        datos.animal.remove();
-
-        actualizarAlbumMagico();
-
-    }, 600);
-
-}
-
-
-/* ==========================================
-   CONTADOR
-========================================== */
-
-function actualizarContadorMagico() {
-
-    const contador = document.getElementById(
-        "cantidadCapturados"
-    );
-
-    if (contador) {
-        contador.textContent = criaturasCapturadas.length;
-    }
-
-}
-
-
-/* ==========================================
-   ACTUALIZAR ÁLBUM
-========================================== */
-
-function actualizarAlbumMagico() {
-
-    const album = document.getElementById("albumMagico");
-
-    if (!album) return;
-
-    album.innerHTML = "";
-
-    actualizarContadorMagico();
-
-    if (criaturasCapturadas.length === 0) {
-
-        mostrarMensajeMagico(
-            "Todavía no capturaste ninguna criatura."
-        );
-
-        return;
-
-    }
-
-    mostrarMensajeMagico(
-        "¡Has capturado " +
-        criaturasCapturadas.length +
-        " de 16 criaturas!"
-    );
-
-    criaturasCapturadas.forEach(function(id) {
-
-        const tarjeta = document.createElement("div");
-
-        tarjeta.className = "tarjeta-criatura";
-
-        const imagen = document.createElement("img");
-
-        imagen.src = MAGICO.carpetaAnimales + id + ".png";
-
-        imagen.alt = "Criatura " + id;
-
-        const nombre = document.createElement("p");
-
-        nombre.textContent = "Criatura Nº " + id;
-
-        tarjeta.appendChild(imagen);
-        tarjeta.appendChild(nombre);
-
-        album.appendChild(tarjeta);
-
-    });
-
-}
-
-
+<!-- MALETA FLOTANTE -->
+
+<div id="maletaMagica" class="maleta-magica">
+
+    <img
+        src="imagenes/magizoologos/maleta.png"
+        alt="Maleta mágica"
+        draggable="false"
+    >
+
+    <div class="contador-maleta">
+        <span id="cantidadCapturados">0</span>/16
+    </div>
+
+    <div class="mensaje-maleta">
+        <span id="nombreUltimaCriatura">
+            Esperando criaturas...
+        </span>
+    </div>
+
+</div>
 /* ==========================================
    REINICIAR EXPEDICIÓN
 ========================================== */
